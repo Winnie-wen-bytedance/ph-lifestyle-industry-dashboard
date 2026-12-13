@@ -1,0 +1,25 @@
+{
+  "ready_date": "2026-12-11",
+  "current_mtd": "2026-12-01 to 2026-12-11",
+  "prior_mtd": "2026-11-01 to 2026-11-11",
+  "l7d": "2026-12-05 to 2026-12-11",
+  "previous_l7d": "2026-11-28 to 2026-12-04",
+  "index_sha256": "0519fb06b8aa6d675e1a006c8f575f7cc9b1416b10f89025b5aaf5cdfed4af63",
+  "exact_seller_count": 1416,
+  "exact_creator_count": 227,
+  "product_rows": 7031,
+  "coverage": {
+    "missing_current_mtd_facts": 23,
+    "no_seller_facts_in_queried_windows": 14,
+    "sellers_without_current_ranked_products": 8
+  },
+  "null_policy": "Missing facts remain null/blank, never zero; no historic absence inferred",
+  "sources": [
+    "2276014",
+    "2260782",
+    "1315748"
+  ],
+  "product_order_basis": "Paid main orders; both raw main/sub counts retained",
+  "selling_mix": "Source affiliate/self predicates may overlap; no normalization",
+  "targets_and_unsupported_metrics": "Unavailable December targets, Ads, SES and funnel metrics remain blank; no November carry-forward"
+}

@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate dashboard release gates
-        run: python3 scripts/validate_dashboard.py
+        run: |
+          EXPECTED_DATE=$(python3 -c "import json; print(json.load(open('release-manifest.json'))['ready_date'])")
+          python3 scripts/validate_dashboard.py --expected-ready-date "$EXPECTED_DATE"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
