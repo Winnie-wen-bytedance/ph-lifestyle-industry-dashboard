@@ -82,6 +82,19 @@ class ReleaseGateTests(unittest.TestCase):
         products[sid]=[{**row,'product_id':str(1720000000000000000+i),'current_gmv':i} for i in range(6)]
         g=self.validate(data,products);self.assertTrue(any('more than five' in e['message'] for e in g.errors));self.assertTrue(any('descending' in e['message'] for e in g.errors))
 
+    def test_only_source_verified_sparse_category_nulls_allowed(self):
+        data,products=fixture();md=data['mtdDailyCategoryGmv'];md['rows']=[{'name':'Sparse','values':[None]+[1.0]*11}]
+        g=self.validate(data,products);self.assertTrue(any('undeclared' in e['message'] for e in g.errors))
+        digest='a'*64;data['sourceCoverage']={'source_payload_sha256':digest}
+        md['meta'].update(verified_missing_cells=[{'name':'Sparse','date':'2026-12-01'}],verification_status='PASS',verified_missing_count=1,source_payload_sha256=digest)
+        g=self.validate(data,products);self.assertEqual(g.errors,[])
+        md['rows'][0]['kind']='total';g=self.validate(data,products);self.assertTrue(any('Total' in e['message'] for e in g.errors))
+
+    def test_nonfinite_category_values_never_allowed(self):
+        data,products=fixture();data['mtdDailyCategoryGmv']['rows'][0]['values'][0]=float('inf')
+        g=self.validate(data,products);self.assertTrue(any('nonfinite' in e['message'] for e in g.errors))
+
+
 
 if __name__ == '__main__':
     unittest.main()

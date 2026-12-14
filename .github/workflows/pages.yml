@@ -18,14 +18,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Validate dashboard release gates
         run: |
           EXPECTED_DATE=$(python3 -c "import json; print(json.load(open('release-manifest.json'))['ready_date'])")
           python3 scripts/validate_dashboard.py --expected-ready-date "$EXPECTED_DATE"
+          python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+          python3 scripts/check_http_page.py --serve-local --attempts 1
+      - name: Stage validated candidate and retain previous snapshot
+        run: |
+          mkdir -p "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/previous"
+          cp index.html product_top5.json product_top5.json.gz release-manifest.json .nojekyll "$RUNNER_TEMP/candidate/"
+          git archive HEAD^ index.html product_top5.json product_top5.json.gz release-manifest.json .nojekyll | tar -x -C "$RUNNER_TEMP/previous"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/candidate
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify live HTTP and browser loading
+        id: live
+        continue-on-error: true
+        run: python3 scripts/check_http_page.py --url https://winnie-wen-bytedance.github.io/ph-lifestyle-industry-dashboard/ --attempts 9
+      - name: Upload previous successful snapshot after live failure
+        if: steps.live.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: previous-pages
+          path: ${{ runner.temp }}/previous
+      - name: Restore previous successful snapshot after live failure
+        if: steps.live.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: previous-pages
+      - name: Fail release when live verification failed
+        if: steps.live.outcome == 'failure'
+        run: exit 1

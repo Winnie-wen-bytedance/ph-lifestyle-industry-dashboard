@@ -1,10 +1,10 @@
 {
-  "ready_date": "2026-12-11",
-  "current_mtd": "2026-12-01 to 2026-12-11",
-  "prior_mtd": "2026-11-01 to 2026-11-11",
-  "l7d": "2026-12-05 to 2026-12-11",
-  "previous_l7d": "2026-11-28 to 2026-12-04",
-  "index_sha256": "0519fb06b8aa6d675e1a006c8f575f7cc9b1416b10f89025b5aaf5cdfed4af63",
+  "ready_date": "2026-12-12",
+  "current_mtd": "2026-12-01 to 2026-12-12",
+  "prior_mtd": "2026-11-01 to 2026-11-12",
+  "l7d": "2026-12-06 to 2026-12-12",
+  "previous_l7d": "2026-11-29 to 2026-12-05",
+  "index_sha256": "0a7ae7078b7b57bd18a263e75d08d05a5e4b0120c0a73820413ff18f9cd77959",
   "exact_seller_count": 1416,
   "exact_creator_count": 227,
   "product_rows": 7031,
@@ -20,6 +20,632 @@
     "1315748"
   ],
   "product_order_basis": "Paid main orders; both raw main/sub counts retained",
-  "selling_mix": "Source affiliate/self predicates may overlap; no normalization",
-  "targets_and_unsupported_metrics": "Unavailable December targets, Ads, SES and funnel metrics remain blank; no November carry-forward"
+  "selling_mix": "Source channel and affiliate/self values retained; exact weekly totals reconcile to daily industry values. No normalization.",
+  "targets_and_unsupported_metrics": "Unavailable December targets, Ads, SES and funnel metrics remain blank; no November carry-forward",
+  "source_payload_sha256": "a9a1944c490e4b31540bb25c34316dbd486295095a344a04d57f4feba6c49280",
+  "supplement_payload_sha256": "055878c8f933c3df822621dc2f6d42b291dd179fd396df986cbeb1051b40f7db",
+  "industry_category_groups": 9,
+  "source_category_missing_values": 16,
+  "source_coverage": {
+    "seller": {
+      "requested_ids": 1416,
+      "unique_requested_ids": 1416,
+      "subjects_with_any_fact": 1402,
+      "missing_subject_ids": [
+        "7494364729386960536",
+        "7494374262050817238",
+        "7494378698203301032",
+        "7494378983119095695",
+        "7494379189163492663",
+        "7494379189175485749",
+        "7494379253161035601",
+        "7494386214683903545",
+        "7494590118924027073",
+        "7494795916241373835",
+        "7494842427699463885",
+        "7495804208587573653",
+        "7495992584722483916",
+        "7496029914593921948"
+      ],
+      "extra_ids": [],
+      "expected_subject_window_rows": 5664,
+      "source_subject_window_rows": 5576,
+      "completed_subject_window_rows": 5664,
+      "missing_subject_windows": [
+        {
+          "seller_id": "7496179496696383540",
+          "window": "current"
+        },
+        {
+          "seller_id": "7496179496696383540",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7496179496696383540",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7495804208587573653",
+          "window": "current"
+        },
+        {
+          "seller_id": "7495804208587573653",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7495804208587573653",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7495804208587573653",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494526467140847215",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494398264847468317",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494398264847468317",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494398264847468317",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494792190708712730",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7496312689410673657",
+          "window": "current"
+        },
+        {
+          "seller_id": "7496312689410673657",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7496312689410673657",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494467572651230470",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7495920997019650098",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7495890340769598256",
+          "window": "current"
+        },
+        {
+          "seller_id": "7495890340769598256",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7495890340769598256",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7495992584722483916",
+          "window": "current"
+        },
+        {
+          "seller_id": "7495992584722483916",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7495992584722483916",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7495992584722483916",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494379189163492663",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494379189163492663",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494379189163492663",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494379189163492663",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494379253161035601",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494379253161035601",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494379253161035601",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494379253161035601",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7496029914593921948",
+          "window": "current"
+        },
+        {
+          "seller_id": "7496029914593921948",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7496029914593921948",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7496029914593921948",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494364729386960536",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494364729386960536",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494364729386960536",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494364729386960536",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494374262050817238",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494374262050817238",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494374262050817238",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494374262050817238",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494378698203301032",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494378698203301032",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494378698203301032",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494378698203301032",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494378983119095695",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494378983119095695",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494378983119095695",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494378983119095695",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494379189175485749",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494379189175485749",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494379189175485749",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494379189175485749",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494386214683903545",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494386214683903545",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494386214683903545",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494386214683903545",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494795916241373835",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494795916241373835",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494795916241373835",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494795916241373835",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494842427699463885",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494842427699463885",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494842427699463885",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494842427699463885",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494590118924027073",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494590118924027073",
+          "window": "prior"
+        },
+        {
+          "seller_id": "7494590118924027073",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494590118924027073",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7495153071737768375",
+          "window": "current"
+        },
+        {
+          "seller_id": "7495153071737768375",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7495153071737768375",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7495209036407801941",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7494625997780519670",
+          "window": "current"
+        },
+        {
+          "seller_id": "7494625997780519670",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7494625997780519670",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7495154359398533470",
+          "window": "current"
+        },
+        {
+          "seller_id": "7495154359398533470",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7495154359398533470",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7495336779221535209",
+          "window": "current"
+        },
+        {
+          "seller_id": "7495336779221535209",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7495336779221535209",
+          "window": "prev_l7d"
+        },
+        {
+          "seller_id": "7495652317710813268",
+          "window": "current"
+        },
+        {
+          "seller_id": "7495652317710813268",
+          "window": "l7d"
+        },
+        {
+          "seller_id": "7495652317710813268",
+          "window": "prev_l7d"
+        }
+      ]
+    },
+    "creator": {
+      "requested_ids": 227,
+      "unique_requested_ids": 227,
+      "subjects_with_any_fact": 227,
+      "missing_subject_ids": [],
+      "extra_ids": [],
+      "expected_subject_window_rows": 908,
+      "source_subject_window_rows": 908,
+      "completed_subject_window_rows": 908,
+      "missing_subject_windows": []
+    },
+    "product": {
+      "requested_seller_ids": 1416,
+      "sellers_with_current_products": 1408,
+      "missing_seller_ids": [
+        "7494364729386960536",
+        "7494374262050817238",
+        "7494378698203301032",
+        "7494378983119095695",
+        "7494379189163492663",
+        "7494379189175485749",
+        "7494379253161035601",
+        "7494386214683903545"
+      ],
+      "extra_seller_ids": [],
+      "top5_rows": 7031,
+      "max_rows_per_seller": 5,
+      "sellers_with_fewer_than_5_rows": [
+        "7494226489454461960",
+        "7494556858574537829",
+        "7494597653058979683",
+        "7496116833415628865",
+        "7496235214237174413"
+      ]
+    },
+    "date": {
+      "q4_expected_days": 73,
+      "industry_daily_days": 73,
+      "industry_missing_dates": [],
+      "daily_category_days": 73,
+      "daily_category_missing_dates": []
+    },
+    "pagination": {
+      "method": "Aeolus SQL full-result CSV persisted by query tool; physical CSV row counts re-counted locally",
+      "physical_result_rows": {
+        "ph_ll_industry_category_result.csv": 635,
+        "ph_ll_industry_weekly_result.csv": 11,
+        "ph_ll_seller_windows_result.csv": 5576,
+        "ph_ll_seller_weekly_result.csv": 15371,
+        "ph_ll_creator_windows_result.csv": 908,
+        "ph_ll_creator_weekly_result.csv": 2497,
+        "ph_ll_products_top5_result.csv": 7031
+      },
+      "truncation_detected": false
+    },
+    "validation": {
+      "seller_no_extra_ids": true,
+      "creator_no_extra_ids": true,
+      "product_no_extra_ids": true,
+      "product_at_most_5_per_seller": true,
+      "product_rank_contiguous": true,
+      "product_desc_gmv_tie_product_id_asc": true,
+      "id_output_type": "string"
+    }
+  },
+  "industry_verification": {
+    "status": "passed",
+    "ready_date": "2026-12-12",
+    "keys": [
+      "summary",
+      "categoryData",
+      "weeklyMix",
+      "mtdDailyCategoryGmv"
+    ],
+    "checks": {
+      "dates": 12,
+      "grain": 4,
+      "coverage": 4,
+      "category_daily_reconciliation": 438,
+      "summary_reconciliation": 12,
+      "orders_additivity": 2,
+      "sql_contract": 4,
+      "weekly_boundaries": 33,
+      "weekly_reconciliation": 66,
+      "missing_values": 48,
+      "formulas": 50,
+      "category_period_reconciliation": 12,
+      "structure": 4
+    },
+    "checks_total": 689,
+    "errors_count": 0,
+    "errors": [],
+    "warnings": [
+      "Source contains missing L2 labels; displayed as Unclassified (source L2 missing), preserving raw null and including its GMV in totals.",
+      "Mom & Babies is returned under the exact Local Lifestyle SQL filter and is retained; its empty prior MTD window remains null, so monthly growth is null.",
+      "Selling shops, sub-order counts, funnel metrics and December targets are not supplied by refreshed sources and remain null.",
+      "Absent sparse category/day cells remain null. Category period aggregates sum all returned SQL groups; no-group periods remain null."
+    ],
+    "orders_additivity_proof": [
+      {
+        "window": "current",
+        "daily_distinct_order_sum": 21687487.0,
+        "period_distinct_orders": 21687487.0,
+        "category_daily_order_sum_allowed": true
+      },
+      {
+        "window": "prior",
+        "daily_distinct_order_sum": 17374032.0,
+        "period_distinct_orders": 17374032.0,
+        "category_daily_order_sum_allowed": true
+      }
+    ],
+    "counts": {
+      "industry_daily_rows": 73,
+      "industry_daily_unique_dates": 73,
+      "daily_category_rows": 562,
+      "source_category_groups": 9,
+      "missing_l2_source_rows": 47,
+      "category_output_rows_including_total": 10,
+      "weekly_rows": 11,
+      "q4_days": 73,
+      "mtd_days": 12,
+      "mtd_matrix_rows_including_total": 10,
+      "mtd_missing_category_day_cells": 16
+    },
+    "verification_values": {
+      "summary": {
+        "current": {
+          "gmv_usd": 119982828.0129441,
+          "main_order_cnt": 21687487.0,
+          "aov": 5.5323527346872465,
+          "selling_shops": null,
+          "affiliate_gmv_usd": 82432890.42664805,
+          "affiliate_share": 0.6870390687720325
+        },
+        "baseline": {
+          "gmv_usd": 93055755.99687605,
+          "main_order_cnt": 17374032.0,
+          "aov": 5.3560253599668775,
+          "selling_shops": null,
+          "affiliate_gmv_usd": 63099641.64898501,
+          "affiliate_share": 0.6780842407115936
+        },
+        "gmvGrowth": 0.2893649267324423,
+        "ordersGrowth": 0.24827023456616182,
+        "aovGrowth": 0.03292131064918258,
+        "sellingGrowth": null,
+        "scope": "all PH Local Lifestyle, Payment Orders"
+      },
+      "industry_l7d": {
+        "current_gmv_usd": 74258717.43039803,
+        "baseline_gmv_usd": 63438363.90634507,
+        "dgmv_usd": 10608388.204342576,
+        "growth": 0.17056482635692172
+      },
+      "industry_mtd_dgmv": 9998569.001078675,
+      "weekly_total_gmv": 568976396.8149381,
+      "industry_q4_total_gmv": 568976396.8149381,
+      "category_ranking": [
+        {
+          "category": "Auto & Motor",
+          "rank": 1,
+          "current_gmv": 28557810.945433,
+          "prior_gmv": 22146752.057035,
+          "monthly_growth": 0.28948077225443547,
+          "contribution": 0.238089714491511
+        },
+        {
+          "category": "Home Functional",
+          "rank": 2,
+          "current_gmv": 26053179.663115002,
+          "prior_gmv": 21644757.678490996,
+          "monthly_growth": 0.20367157951621606,
+          "contribution": 0.16371709415689126
+        },
+        {
+          "category": "Hobbies & Leisure",
+          "rank": 3,
+          "current_gmv": 23349146.377189,
+          "prior_gmv": 16104610.017988998,
+          "monthly_growth": 0.44984239612805177,
+          "contribution": 0.2690428560103752
+        },
+        {
+          "category": "Home Supplies",
+          "rank": 4,
+          "current_gmv": 20102926.08451,
+          "prior_gmv": 17039242.973841,
+          "monthly_growth": 0.1798015977219427,
+          "contribution": 0.11377706082714162
+        },
+        {
+          "category": "Furnishings",
+          "rank": 5,
+          "current_gmv": 19180501.506015997,
+          "prior_gmv": 14145149.480727,
+          "monthly_growth": 0.3559772932869849,
+          "contribution": 0.18699961222238634
+        },
+        {
+          "category": "Large Appliance",
+          "rank": 6,
+          "current_gmv": 2732007.5158019997,
+          "prior_gmv": 1968657.686874,
+          "monthly_growth": 0.38775142779652594,
+          "contribution": 0.02834878699297458
+        },
+        {
+          "category": "Virtual Products",
+          "rank": 7,
+          "current_gmv": 7220.671788,
+          "prior_gmv": 6540.431630000001,
+          "monthly_growth": 0.10400539237805595,
+          "contribution": 2.5262314357613128e-05
+        },
+        {
+          "category": "Unclassified (source L2 missing)",
+          "rank": 8,
+          "current_gmv": 32.53928,
+          "prior_gmv": 45.670289,
+          "monthly_growth": -0.2875175368388845,
+          "contribution": -4.876508293276149e-07
+        },
+        {
+          "category": "Mom & Babies",
+          "rank": 9,
+          "current_gmv": 2.709811,
+          "prior_gmv": null,
+          "monthly_growth": null,
+          "contribution": null
+        }
+      ]
+    },
+    "input_sha256": {
+      "refresh.json": "a9a1944c490e4b31540bb25c34316dbd486295095a344a04d57f4feba6c49280",
+      "snapshot-main.json": "93297a96fe2bf79677715ec3b2c53b7270fd773c9e6967dbd28d557d332b40e7"
+    },
+    "repo_modified": false,
+    "retrieval_performed": false,
+    "published": false
+  },
+  "category_order_boundary": "Main orders are non-additive across L2 categories; Total uses source distinct main-order count."
 }

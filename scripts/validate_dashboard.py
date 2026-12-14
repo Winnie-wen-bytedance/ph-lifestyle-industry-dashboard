@@ -297,9 +297,26 @@ def validate_data(data, products, g, expected_date=None):
         g.check(win == windows.get('sellerMtdCurrent'), 'daily category table dates differ from current MTD', 'dates')
         expected_dates = [(win[0] + timedelta(days=i)).isoformat() for i in range(length(win))]
         g.check(md.get('dates') == expected_dates, 'daily category table date coverage is not continuous/complete/sorted', 'dates')
+        # Explicit source-verified sparse category/day groups are null, never zero-filled.
+        declared = dmeta.get('verified_missing_cells', [])
+        declared_keys = [(c.get('name'), c.get('date')) for c in declared]
+        actual_missing = [(row.get('name'), day) for row in md.get('rows', [])
+                          for day, value in zip(expected_dates, row.get('values', [])) if value is None]
+        g.check(len(declared_keys) == len(set(declared_keys)), 'duplicate sparse-category missing-cell declaration', 'dates')
+        g.check(set(declared_keys) == set(actual_missing), 'daily category contains undeclared or stale missing cells', 'dates')
+        if declared_keys:
+            g.check(dmeta.get('verification_status') == 'PASS' and
+                    dmeta.get('verified_missing_count') == len(actual_missing) and
+                    re.fullmatch(r'[0-9a-f]{64}', str(dmeta.get('source_payload_sha256', ''))) and
+                    dmeta.get('source_payload_sha256') == data.get('sourceCoverage', {}).get('source_payload_sha256'),
+                    'sparse category nulls lack source-payload verification', 'dates')
         for row in md.get('rows', []):
             g.check(len(row.get('values', [])) == len(expected_dates), 'daily category row has missing date columns', 'dates')
-            g.check(all(number(v) for v in row.get('values', [])), 'daily category data contains unverified null/nonfinite values', 'dates')
+            g.check(all(number(value) or (value is None and (row.get('name'), day) in set(declared_keys))
+                        for day, value in zip(expected_dates, row.get('values', []))),
+                    'daily category data contains unverified null/nonfinite values', 'dates')
+            if row.get('kind') == 'total':
+                g.check(all(number(value) for value in row.get('values', [])), 'daily industry Total must not contain missing values', 'dates')
     except (ValueError, KeyError, TypeError):
         g.check(False, 'missing/invalid daily category date coverage', 'dates')
     g.sections.update(ready_date=meta.get('sellerMetricReadyDate'), seller_count=len(shops),
