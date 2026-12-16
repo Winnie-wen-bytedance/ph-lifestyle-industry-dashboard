@@ -1,3 +1,4 @@
+
 name: Deploy GitHub Pages
 on:
   push:
@@ -5,32 +6,45 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
+  deployments: read
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      GIT_CONFIG_NOSYSTEM: '1'
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
       - name: Validate dashboard release gates
+        shell: bash
         run: |
+          set -euo pipefail
           EXPECTED_DATE=$(python3 -c "import json; print(json.load(open('release-manifest.json'))['ready_date'])")
           python3 scripts/validate_dashboard.py --expected-ready-date "$EXPECTED_DATE"
           python3 -m unittest discover -s scripts/tests -p 'test_*.py'
           python3 scripts/check_http_page.py --serve-local --attempts 1
-      - name: Stage validated candidate and retain previous snapshot
+      - name: Lock verified previous successful deployment and stage candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/previous"
+          set -euo pipefail
+          python3 scripts/check_http_page.py --resolve-previous \
+            --repository "$GITHUB_REPOSITORY" --current-run-id "$GITHUB_RUN_ID" \
+            --output-dir "$RUNNER_TEMP/previous" > "$RUNNER_TEMP/previous-release.json"
+          cat "$RUNNER_TEMP/previous-release.json"
+          mkdir -p "$RUNNER_TEMP/candidate"
           cp index.html product_top5.json product_top5.json.gz release-manifest.json .nojekyll "$RUNNER_TEMP/candidate/"
-          git archive HEAD^ index.html product_top5.json product_top5.json.gz release-manifest.json .nojekyll | tar -x -C "$RUNNER_TEMP/previous"
+          python3 scripts/check_http_page.py --serve-local --root "$RUNNER_TEMP/candidate" \
+            --manifest "$RUNNER_TEMP/candidate/release-manifest.json" --attempts 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -43,16 +57,34 @@ jobs:
         continue-on-error: true
         run: python3 scripts/check_http_page.py --url https://winnie-wen-bytedance.github.io/ph-lifestyle-industry-dashboard/ --attempts 9
       - name: Upload previous successful snapshot after live failure
-        if: steps.live.outcome == 'failure'
+        id: rollback_upload
+        if: ${{ always() && steps.live.outcome == 'failure' }}
         uses: actions/upload-pages-artifact@v3
         with:
           name: previous-pages
           path: ${{ runner.temp }}/previous
       - name: Restore previous successful snapshot after live failure
-        if: steps.live.outcome == 'failure'
+        id: rollback_deploy
+        if: ${{ always() && steps.live.outcome == 'failure' && steps.rollback_upload.outcome == 'success' }}
         uses: actions/deploy-pages@v4
         with:
           artifact_name: previous-pages
+      - name: Verify restored release HTTP hash and browser loading
+        id: rollback_verify
+        if: ${{ always() && steps.live.outcome == 'failure' && steps.rollback_deploy.outcome == 'success' }}
+        run: |
+          python3 scripts/check_http_page.py --url https://winnie-wen-bytedance.github.io/ph-lifestyle-industry-dashboard/ \
+            --manifest "$RUNNER_TEMP/previous/release-manifest.json" --attempts 9
       - name: Fail release when live verification failed
-        if: steps.live.outcome == 'failure'
-        run: exit 1
+        if: ${{ always() && steps.live.outcome == 'failure' }}
+        env:
+          RESTORE_UPLOAD: ${{ steps.rollback_upload.outcome }}
+          RESTORE_DEPLOY: ${{ steps.rollback_deploy.outcome }}
+          RESTORE_VERIFY: ${{ steps.rollback_verify.outcome }}
+        run: |
+          if [ "$RESTORE_UPLOAD" = success ] && [ "$RESTORE_DEPLOY" = success ] && [ "$RESTORE_VERIFY" = success ]; then
+            echo 'Candidate failed live verification; previous release restored and independently verified.'
+          else
+            echo 'Candidate failed live verification; restoration is failed or unverified. Operator intervention required.'
+          fi
+          exit 1

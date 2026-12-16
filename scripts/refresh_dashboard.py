@@ -864,6 +864,7 @@ def main(argv=None):
         destination=destination.resolve()
         require(args.apply or destination!=root,'Preview output-dir cannot be repository root')
         files={'index.html':page.encode(),'product_top5.json':canonical(products),
+               'product_top5.json.gz':gzip.compress(canonical(products),mtime=0),
                'release-manifest.json':json.dumps(manifest,indent=2).encode(),
                **({'dashboard_data.json':canonical(data)} if not args.apply else {})}
         # No writes occur until every build/data check and serialization succeeds.

@@ -31,9 +31,10 @@
   check(sel&&expected.every(x=>[...sel.options].some(o=>o.textContent.trim()===x)),'Seller growth filter options incomplete');
   for(const id of ['mtdMin','mtdMax']){const el=document.getElementById(id);check(el&&el.type==='number',id+' is not a numeric input');check(el&&el.oninput,'numeric range does not update on input: '+id)}
   const periods=['sellerL7dCurrent','sellerL7dBaseline','sellerMtdCurrent','sellerMtdBaseline'];
-  const body=document.body.textContent;
-  function hasPeriod(text){const dates=String(text).match(/\d{4}-\d{2}-\d{2}/g)||[];if(dates.length!==2)return false;if(dates.every(x=>body.includes(x)))return true;const start=new Date(dates[0]+'T00:00:00Z'),end=new Date(dates[1]+'T00:00:00Z'),month=start.toLocaleString('en-US',{month:'short',timeZone:'UTC'}),a=start.getUTCDate(),b=end.getUTCDate();return new RegExp(month+'\\s+'+a+'[–—-]'+b).test(body)}
-  for(const key of periods)check(hasPeriod(DATA.meta[key]),'actual date interval is not visible: '+key);
+  const sellerPeriods=document.querySelector('#sellerPeriods');
+  check(sellerPeriods&&sellerPeriods.closest('.page')===document.querySelector('#shopTable').closest('.page'),'Seller date intervals must be inside Seller page');
+  const localPeriods=sellerPeriods?sellerPeriods.textContent:'';
+  for(const key of periods)check(typeof DATA.meta[key]==='string'&&localPeriods.includes(DATA.meta[key]),'actual Seller date interval is not visible in Seller region: '+key);
   if(typeof page==='function')for(const el of document.querySelectorAll('.page')){page(el.id);inspectTables(el.id)}
   if(typeof shops==='function'&&typeof PS==='number')for(p=0;p*PS<shopRows.length;p++){shops();inspectTables('seller page '+p,'#shopTable')}
   p=0;if(typeof shops==='function')shops();
