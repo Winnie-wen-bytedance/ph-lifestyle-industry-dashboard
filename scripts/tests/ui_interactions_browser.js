@@ -31,7 +31,16 @@
   check(!header.includes('GMV')&&!header.includes('Historical Period Change'),'legacy Seller main table columns must be absent');
   const expectedOptions=[['','All Sellers'],['down','L7D WoW Decline'],['up','L7D WoW Growth'],['monthDown','Monthly Growth Decline'],['monthUp','Monthly Growth Increase'],['zero','No Current Sales']];
   check(equal([...el('risk').options].map(x=>[x.value,x.textContent.trim()]),expectedOptions),'growth filter must expose exactly the six required choices');
-  for(const [id,placeholder]of [['mtdMin','Min $'],['mtdMax','Max $']])check(el(id).type==='number'&&el(id).placeholder===placeholder,'range input type/placeholder '+id);
+  for(const [id,placeholder]of [['mtdMin','Min $'],['mtdMax','Max $']]){
+   check(el(id).type==='number'&&el(id).placeholder===placeholder,'range input type/placeholder '+id);
+   check(!el(id).required,'range endpoint must remain optional '+id);
+   for(const value of ['10.25','0.0001']){
+    event(id,value);
+    check(el(id).value===value&&el(id).validity.valid,'decimal currency boundary must be a valid number '+id+' '+value);
+   }
+   event(id,'');
+   check(el(id).value===''&&el(id).validity.valid,'cleared range endpoint must remain valid '+id);
+  }
   for(const name of ['Alpha','Beta']){const option=document.createElement('option');option.value=name;option.textContent=name;el('amFilter').appendChild(option)}
   const fixtures=[['a','Alpha',0,-0.5,-0.7],['b','Alpha',10.25,-0.2,0.2],['c','Alpha',20.5,0.1,-0.1],['d','Beta',30.75,0.7,0.8],['e','Beta',20.5,-0.9,-0.4],['f','Alpha',10.25,0.3,0.5],['g','Alpha',null,null,null],['h','Beta',5,null,null],['i','Alpha',50,0,0]].map(([suffix,am,value,w,m])=>({id:'99000000000000000'+suffix,am,mtdDgmv:value,l7dDgmv:value,l7dGrowth:w,momGrowth:m,current:{seller_id:'99000000000000000'+suffix,store_name:'Needle, "Shop" '+suffix,store_code:'CODE'+suffix,account_manager_name:am}}));
   DATA.shops=fixtures;
@@ -43,6 +52,13 @@
    const visible=[...document.querySelectorAll('#shopTable tbody tr')].map(x=>x.querySelector('td').textContent.trim());
    check(equal(visible,ids(expected)),'rendered IDs follow filters and sorting '+JSON.stringify(f));
   }
+  const stacked={min:'10.25',max:'20.5',r:'monthUp',am:'Alpha',q:'needle'};
+  setFilters(stacked);event('mtdMin','');
+  check(equal(ids(shopRows),ids(oracle(fixtures,{...stacked,min:''}))),'clearing Min keeps Max and AM/growth/search filters');
+  check(el('mtdMax').value===stacked.max&&el('amFilter').value===stacked.am&&el('risk').value===stacked.r&&el('shopSearch').value===stacked.q,'clearing Min preserves other controls');
+  setFilters(stacked);event('mtdMax','');
+  check(equal(ids(shopRows),ids(oracle(fixtures,{...stacked,max:''}))),'clearing Max keeps Min and AM/growth/search filters');
+  check(el('mtdMin').value===stacked.min&&el('amFilter').value===stacked.am&&el('risk').value===stacked.r&&el('shopSearch').value===stacked.q,'clearing Max preserves other controls');
   setFilters({min:'',max:'',r:'',am:'',q:''});event('shopSearch',fixtures[4].id);check(equal(ids(shopRows),[fixtures[4].id]),'search by full Seller ID');
   const many=Array.from({length:83},(_,i)=>({...fixtures[1],id:'990000000000000'+String(i).padStart(4,'0'),mtdDgmv:i/2,l7dDgmv:i/3,l7dGrowth:i%2?null:i/100,momGrowth:-i/100,current:{...fixtures[1].current,seller_id:'990000000000000'+String(i).padStart(4,'0')}}));
   DATA.shops=many;

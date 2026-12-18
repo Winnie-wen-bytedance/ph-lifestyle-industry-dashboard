@@ -1,23 +1,23 @@
 {
-  "ready_date": "2026-12-14",
-  "release_date": "2026-12-16",
-  "data_ready_through": "2026-12-14",
+  "ready_date": "2026-12-16",
+  "release_date": "2026-12-18",
+  "data_ready_through": "2026-12-16",
   "windows": {
-    "current": "2026-12-01 to 2026-12-14",
-    "prior": "2026-11-01 to 2026-11-14",
-    "l7d": "2026-12-08 to 2026-12-14",
-    "previous_l7d": "2026-12-01 to 2026-12-07"
+    "current": "2026-12-01 to 2026-12-16",
+    "prior": "2026-11-01 to 2026-11-16",
+    "l7d": "2026-12-10 to 2026-12-16",
+    "previous_l7d": "2026-12-03 to 2026-12-09"
   },
   "seller_count": 1416,
   "creator_count": 227,
   "exact_seller_count": 1416,
   "exact_creator_count": 227,
-  "current_mtd": "2026-12-01 to 2026-12-14",
-  "prior_mtd": "2026-11-01 to 2026-11-14",
-  "l7d": "2026-12-08 to 2026-12-14",
-  "previous_l7d": "2026-12-01 to 2026-12-07",
+  "current_mtd": "2026-12-01 to 2026-12-16",
+  "prior_mtd": "2026-11-01 to 2026-11-16",
+  "l7d": "2026-12-10 to 2026-12-16",
+  "previous_l7d": "2026-12-03 to 2026-12-09",
   "null_policy": "Missing facts stay null/blank; explicit zero only; no historical absence inferred",
-  "source_category_missing_values": 28,
+  "source_category_missing_values": 32,
   "category_order_boundary": "Source window distinct main orders; Total is not sum of category counts",
   "product_order_basis": "Paid main orders; raw main/sub/sku retained",
   "selling_mix": "Official source split retained; no normalization or inferred complement",
@@ -26,10 +26,10 @@
       "golden_seller_count": 1416,
       "refreshed_seller_count": 1416,
       "window_coverage": {
-        "current": 1395,
+        "current": 1399,
         "prior": 1401,
-        "l7d": 1392,
-        "previous_l7d": 1392
+        "l7d": 1395,
+        "previous_l7d": 1390
       },
       "missing_current_fact_ids": [
         "7495804208587573653",
@@ -48,11 +48,7 @@
         "7494386214683903545",
         "7494795916241373835",
         "7494842427699463885",
-        "7494590118924027073",
-        "7494625997780519670",
-        "7495154359398533470",
-        "7495336779221535209",
-        "7495652317710813268"
+        "7494590118924027073"
       ],
       "identity_policy": "Exact ID/name/code/AM copied from baseline; no old business values reused."
     },
@@ -67,25 +63,31 @@
       },
       "identity_policy": "Exact UID/handle/CM preserved."
     },
-    "source_payload_sha256": "8f47e00e1c69c02a6ab90b26fbbfe186a3ffac3dafb49e22c349724d9d200b9e",
+    "source_payload_sha256": "8708ae3cd8d6c027edff48d933381288532f5f22052ce22f34f634136e943ce7",
     "source_ready_dates": {
       "2276014": {
-        "name": "[PH-GI] Payment Orders",
-        "ready_date": "2026-12-14",
+        "accessible": true,
+        "ready_date": "2026-12-16",
+        "partition_field": "p_date",
+        "rows_on_ready_partition": 12207650,
         "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2276014?appId=555771",
-        "accessible": true
+        "verification": "MAX(p_date) query returned 2026-12-16 with 12,207,650 rows (complete non-empty partition)"
       },
       "2260782": {
-        "name": "[PH-GI] Author Details",
-        "ready_date": "2026-12-14",
+        "accessible": true,
+        "ready_date": "2026-12-16",
+        "partition_field": "p_date",
+        "rows_on_ready_partition": 16339675,
         "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2260782?appId=555771",
-        "accessible": true
+        "verification": "MAX(p_date) query returned 2026-12-16 with 16,339,675 rows (complete non-empty partition)"
       },
       "1315748": {
-        "name": "PH Product Detail Dataset",
-        "ready_date": "2026-12-14",
+        "accessible": true,
+        "ready_date": "2026-12-16",
+        "partition_field": "p_date",
+        "rows_on_ready_partition": 137495875,
         "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/1315748?appId=555771",
-        "accessible": true
+        "verification": "MAX(p_date) query returned 2026-12-16 with 137,495,875 rows (complete non-empty partition)"
       }
     },
     "fixed_seller_identity_sha256": "5651c75cc7b99cabd3b46f5dbb9f43e8bf79c7ed2c9fbf4aa6db007213fa1511",
@@ -98,24 +100,29 @@
       "local_filter_field": "seller_type_name",
       "local_filter_value": "Local",
       "category_dimension_field": "lvl2_product_industry_local",
-      "seller_scope": "all_store"
+      "seller_scope": "all_store",
+      "seller_gmv_scope_note": "Seller/Product GMV aggregates over ALL products of each fixed Seller (no Lifestyle product filter); industry/category layers filter Local + Lifestyle.",
+      "managed_seller_filter_applied": false,
+      "fixed_seller_count": 1416,
+      "fixed_creator_count": 227,
+      "am_cm_relationships": "Immutable; copied from baseline DASHBOARD_DATA gzip (14 AMs, 3 CMs)"
     },
-    "upstream_coverage": {},
-    "industry_category_validation": {
-      "status": "PASS",
-      "scope": "PH Local Lifestyle",
-      "source_group_count": 7,
-      "source_rows": 525,
-      "category_count": 9,
-      "absent_source_groups": [
-        "Mom & Babies",
-        "Unclassified (source L2 missing)"
-      ]
-    },
-    "product_top5": {
-      "sellers": 1416,
-      "sellers_with_rows": 1408,
-      "missing_seller_ids": [
+    "upstream_coverage": {
+      "industry_daily_rows": 77,
+      "industry_weekly_rows": 12,
+      "category_daily_rows": 539,
+      "category_weekly_rows": 84,
+      "category_windows_rows": 28,
+      "seller_window_cells_returned": 5585,
+      "seller_window_cells_total": 5664,
+      "seller_window_null_cells": 79,
+      "seller_weekly_rows_returned": 16762,
+      "seller_weekly_cells_total": 16992,
+      "creator_window_cells_returned": 908,
+      "creator_window_cells_total": 908,
+      "creator_weekly_cells_total": 2724,
+      "product_sellers_with_top5": 1399,
+      "product_sellers_without_product_rows": [
         "7494379189163492663",
         "7494379253161035601",
         "7494364729386960536",
@@ -124,50 +131,136 @@
         "7494378983119095695",
         "7494379189175485749",
         "7494386214683903545"
+      ],
+      "product_zero_gmv_sellers_no_rankable_product": [
+        "7495804208587573653",
+        "7494398264847468317",
+        "7496312689410673657",
+        "7495890340769598256",
+        "7495992584722483916",
+        "7496029914593921948",
+        "7494795916241373835",
+        "7494842427699463885",
+        "7494590118924027073"
+      ],
+      "product_sellers_without_rows": [
+        "7495804208587573653",
+        "7494398264847468317",
+        "7496312689410673657",
+        "7495890340769598256",
+        "7495992584722483916",
+        "7494379189163492663",
+        "7494379253161035601",
+        "7496029914593921948",
+        "7494364729386960536",
+        "7494374262050817238",
+        "7494378698203301032",
+        "7494378983119095695",
+        "7494379189175485749",
+        "7494386214683903545",
+        "7494795916241373835",
+        "7494842427699463885",
+        "7494590118924027073"
+      ],
+      "product_top5_rows": 6942,
+      "product_prior_pairs_returned": 6871,
+      "product_pior_pairs_missing_null": 71,
+      "source_l2_categories_present": [
+        "Auto&Motor",
+        "Furnishings",
+        "Hobbies & Leisure",
+        "Home Functional",
+        "Home Supplies",
+        "Large Appliance",
+        "Virtual Products"
+      ],
+      "baseline_only_categories_null": [
+        "Mom & Babies",
+        "Unclassified (source L2 missing)"
+      ]
+    },
+    "industry_category_validation": {
+      "status": "PASS",
+      "scope": "PH Local Lifestyle",
+      "source_group_count": 7,
+      "source_rows": 539,
+      "category_count": 9,
+      "absent_source_groups": [
+        "Mom & Babies",
+        "Unclassified (source L2 missing)"
+      ]
+    },
+    "product_top5": {
+      "sellers": 1416,
+      "sellers_with_rows": 1399,
+      "missing_seller_ids": [
+        "7495804208587573653",
+        "7494398264847468317",
+        "7496312689410673657",
+        "7495890340769598256",
+        "7495992584722483916",
+        "7494379189163492663",
+        "7494379253161035601",
+        "7496029914593921948",
+        "7494364729386960536",
+        "7494374262050817238",
+        "7494378698203301032",
+        "7494378983119095695",
+        "7494379189175485749",
+        "7494386214683903545",
+        "7494795916241373835",
+        "7494842427699463885",
+        "7494590118924027073"
       ]
     },
     "missing_fact_policy": "Null is not zero; AM/CM show known-fact subtotals and coverage; incomplete growth is null."
   },
   "coverage": {
-    "current": 1395,
+    "current": 1399,
     "prior": 1401,
-    "l7d": 1392,
-    "previous_l7d": 1392
+    "l7d": 1395,
+    "previous_l7d": 1390
   },
   "sources": {
     "2276014": {
-      "name": "[PH-GI] Payment Orders",
-      "ready_date": "2026-12-14",
+      "accessible": true,
+      "ready_date": "2026-12-16",
+      "partition_field": "p_date",
+      "rows_on_ready_partition": 12207650,
       "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2276014?appId=555771",
-      "accessible": true
+      "verification": "MAX(p_date) query returned 2026-12-16 with 12,207,650 rows (complete non-empty partition)"
     },
     "2260782": {
-      "name": "[PH-GI] Author Details",
-      "ready_date": "2026-12-14",
+      "accessible": true,
+      "ready_date": "2026-12-16",
+      "partition_field": "p_date",
+      "rows_on_ready_partition": 16339675,
       "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2260782?appId=555771",
-      "accessible": true
+      "verification": "MAX(p_date) query returned 2026-12-16 with 16,339,675 rows (complete non-empty partition)"
     },
     "1315748": {
-      "name": "PH Product Detail Dataset",
-      "ready_date": "2026-12-14",
+      "accessible": true,
+      "ready_date": "2026-12-16",
+      "partition_field": "p_date",
+      "rows_on_ready_partition": 137495875,
       "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/1315748?appId=555771",
-      "accessible": true
+      "verification": "MAX(p_date) query returned 2026-12-16 with 137,495,875 rows (complete non-empty partition)"
     }
   },
   "industry_category_groups": 9,
-  "product_rows": 7032,
+  "product_rows": 6942,
   "exact_seller_roster_preserved": true,
   "exact_creator_roster_preserved": true,
-  "index_sha256": "d8f07e880324925356ebc9f27ee65d51d935f441582205a98e6eb6d0f9276087",
-  "dashboard_data_sha256": "f99a593450fe82d5e0a78eafa678cd8e5972296e54ea51ad36d85cf05645ae3c",
-  "products_sha256": "f8b2ae4c1776fecc88dc4b305dfb752ede00e2488bad7bf373b2df98c2aae530",
-  "data_sha256": "f99a593450fe82d5e0a78eafa678cd8e5972296e54ea51ad36d85cf05645ae3c",
-  "source_payload_sha256": "8f47e00e1c69c02a6ab90b26fbbfe186a3ffac3dafb49e22c349724d9d200b9e",
+  "index_sha256": "ff2c24f0a31117ca2930a1308a6abd4fd4de5558c080af060b2f081e6b0c4ddb",
+  "dashboard_data_sha256": "33ba2c2761319985d826dd5c9c426b5d3025412c193a4d20ac4ca13c9ac27b7b",
+  "products_sha256": "6baf887c50389828c543e993230b8641aafd09709ef7d25e8b279306f9b0880d",
+  "data_sha256": "33ba2c2761319985d826dd5c9c426b5d3025412c193a4d20ac4ca13c9ac27b7b",
+  "source_payload_sha256": "8708ae3cd8d6c027edff48d933381288532f5f22052ce22f34f634136e943ce7",
   "seller_coverage": {
-    "current": 1395,
+    "current": 1399,
     "prior": 1401,
-    "l7d": 1392,
-    "previous_l7d": 1392
+    "l7d": 1395,
+    "previous_l7d": 1390
   },
   "creator_coverage": {
     "current": 227,
