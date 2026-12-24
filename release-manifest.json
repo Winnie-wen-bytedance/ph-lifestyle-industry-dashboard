@@ -1,23 +1,23 @@
 {
-  "ready_date": "2026-12-21",
-  "release_date": "2026-12-23",
-  "data_ready_through": "2026-12-21",
+  "ready_date": "2026-12-22",
+  "release_date": "2026-12-24",
+  "data_ready_through": "2026-12-22",
   "windows": {
-    "current": "2026-12-01 to 2026-12-21",
-    "prior": "2026-11-01 to 2026-11-21",
-    "l7d": "2026-12-15 to 2026-12-21",
-    "previous_l7d": "2026-12-08 to 2026-12-14"
+    "current": "2026-12-01 to 2026-12-22",
+    "prior": "2026-11-01 to 2026-11-22",
+    "l7d": "2026-12-16 to 2026-12-22",
+    "previous_l7d": "2026-12-09 to 2026-12-15"
   },
   "seller_count": 1416,
   "creator_count": 227,
   "exact_seller_count": 1416,
   "exact_creator_count": 227,
-  "current_mtd": "2026-12-01 to 2026-12-21",
-  "prior_mtd": "2026-11-01 to 2026-11-21",
-  "l7d": "2026-12-15 to 2026-12-21",
-  "previous_l7d": "2026-12-08 to 2026-12-14",
+  "current_mtd": "2026-12-01 to 2026-12-22",
+  "prior_mtd": "2026-11-01 to 2026-11-22",
+  "l7d": "2026-12-16 to 2026-12-22",
+  "previous_l7d": "2026-12-09 to 2026-12-15",
   "null_policy": "Missing facts stay null/blank; explicit zero only; no historical absence inferred",
-  "source_category_missing_values": 42,
+  "source_category_missing_values": 44,
   "category_order_boundary": "Source window distinct main orders; Total is not sum of category counts",
   "product_order_basis": "Paid main orders; raw main/sub/sku retained",
   "selling_mix": "Official source split retained; no normalization or inferred complement",
@@ -28,8 +28,8 @@
       "window_coverage": {
         "current": 1401,
         "prior": 1402,
-        "l7d": 1395,
-        "previous_l7d": 1392
+        "l7d": 1393,
+        "previous_l7d": 1396
       },
       "missing_current_fact_ids": [
         "7495804208587573653",
@@ -61,79 +61,80 @@
       },
       "identity_policy": "Exact UID/handle/CM preserved."
     },
-    "source_payload_sha256": "20f6b47b4653006ae54645510732cc6eaa558ff9c8d445b637a3431bef5b1f35",
+    "source_payload_sha256": "217e479b86346a8601adb4388b7bd3efb15b3e37e1650f8e4b3d7b33a403a530",
     "source_ready_dates": {
       "2276014": {
-        "accessible": true,
-        "ready_date": "2026-12-21",
-        "partition_field": "p_date",
-        "rows_on_ready_partition": 13476059,
-        "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2276014?appId=555771",
+        "dataset_id": "2276014",
         "dataset_name": "[PH-GI] Payment Orders",
-        "verification": {
-          "max_p_date": "2026-12-21",
+        "source": "Aeolus dataset 2276014",
+        "accessible": true,
+        "ready_date": "2026-12-22",
+        "source_ready_date": "2026-12-22",
+        "partition_field": "p_date",
+        "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2276014?appId=555771",
+        "permission_application_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2276014?appId=555771",
+        "permission_note": "Dataset queried successfully; no permission application was needed. The asset entry is also the real access/request entry if permissions change.",
+        "evidence": {
+          "max_p_date": "2026-12-22",
+          "max_date_query_name": "ready_payment_max",
           "ready_partition_nonempty": true,
-          "ready_partition_rows": 13476059,
+          "ready_partition_rows": 12248734,
           "required_field_nonnull_counts": {
-            "paid_gmv_nonnull": 13476059,
-            "main_order_nonnull": 13476059,
-            "seller_nonnull": 13476059
+            "paid_gmv_nonnull": 12248734,
+            "main_order_nonnull": 12248734,
+            "seller_nonnull": 12248734,
+            "lvl2_nonnull": 12248733
           },
-          "q4_partition_days_verified": 82,
-          "q4_all_days_nonempty": true
+          "completeness_query_name": "ready_payment_completeness"
         }
       },
       "2260782": {
-        "accessible": true,
-        "ready_date": "2026-12-21",
-        "partition_field": "p_date",
-        "rows_on_ready_partition": 16393309,
-        "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2260782?appId=555771",
+        "dataset_id": "2260782",
         "dataset_name": "[PH-GI] Author Details",
-        "verification": {
-          "max_p_date": "2026-12-21",
+        "source": "Aeolus dataset 2260782",
+        "accessible": true,
+        "ready_date": "2026-12-22",
+        "source_ready_date": "2026-12-22",
+        "partition_field": "p_date",
+        "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2260782?appId=555771",
+        "permission_application_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2260782?appId=555771",
+        "permission_note": "Dataset queried successfully; no permission application was needed. The asset entry is also the real access/request entry if permissions change.",
+        "evidence": {
+          "max_p_date": "2026-12-22",
+          "max_date_query_name": "ready_author_max",
           "ready_partition_nonempty": true,
-          "ready_partition_rows": 16393309,
+          "ready_partition_rows": 16405386,
           "required_field_nonnull_counts": {
-            "author_nonnull": 16393309,
-            "cl_pay_gmv_nonnull": 16393309,
-            "cl_pay_main_order_cnt_nonnull": 16393309,
-            "cl_pay_live_gmv_nonnull": 16393309,
-            "cl_pay_video_gmv_nonnull": 16393309,
-            "cl_pay_window_gmv_nonnull": 16393309,
-            "ec_live_cnt_nonnull": 16393309,
-            "ec_live_hours_nonnull": 16393309,
-            "publish_ec_video_cnt_nonnull": 16393309
+            "author_nonnull": 16405386,
+            "paid_gmv_nonnull": 16405386,
+            "main_orders_nonnull": 16405386
           },
-          "q4_partition_days_verified": 82,
-          "q4_all_days_nonempty": true
+          "completeness_query_name": "ready_author_completeness"
         }
       },
       "1315748": {
+        "dataset_id": "1315748",
+        "dataset_name": "PH Product Detail Dataset",
+        "source": "Aeolus dataset 1315748",
         "accessible": true,
-        "ready_date": "2026-12-21",
+        "ready_date": "2026-12-22",
+        "source_ready_date": "2026-12-22",
         "partition_field": "p_date",
-        "rows_on_ready_partition": 128181464,
         "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/1315748?appId=555771",
-        "dataset_name": "PH Product Detail Dataset (Product Detail)",
-        "verification": {
-          "max_p_date": "2026-12-21",
+        "permission_application_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/1315748?appId=555771",
+        "permission_note": "Dataset queried successfully; no permission application was needed. The asset entry is also the real access/request entry if permissions change.",
+        "evidence": {
+          "max_p_date": "2026-12-22",
+          "max_date_query_name": "ready_product_max",
           "ready_partition_nonempty": true,
-          "ready_partition_rows": 128181464,
+          "ready_partition_rows": 128298625,
           "required_field_nonnull_counts": {
-            "seller_nonnull": 128181464,
-            "product_nonnull": 128181464,
-            "product_name_nonnull": 128181464,
-            "gmv_nonnull": 128181464,
-            "main_orders_nonnull": 128181464,
-            "sub_orders_nonnull": 128181464,
-            "sku_orders_nonnull": 128181464,
-            "impressions_nonnull": 128181464,
-            "page_views_nonnull": 128181464,
-            "clicks_nonnull": 128181464
+            "seller_nonnull": 128298625,
+            "product_nonnull": 128298625,
+            "paid_gmv_nonnull": 128298625,
+            "main_orders_nonnull": 128298625
           },
-          "current_and_prior_mtd_partition_days_verified": 51,
-          "mtd_all_days_nonempty_and_gmv_nonnull": true
+          "completeness_query_name": "ready_product_completeness"
         }
       }
     },
@@ -141,6 +142,7 @@
     "fixed_creator_identity_sha256": "66ae527fdc956dd0bee17df2e795e9e2951b19a348d0001334fa1698b54f5b63",
     "verified_scope": {
       "market": "PH",
+      "market_semantics": "Confirmed [PH-GI] Payment Orders dataset represents the PH market scope; no unrequested user_register_country or other country predicate was added.",
       "currency": "USD",
       "industry_filter_field": "lvl1_product_industry_local",
       "industry_filter_value": "Lifestyle",
@@ -148,32 +150,54 @@
       "local_filter_value": "Local",
       "category_dimension_field": "lvl2_product_industry_local",
       "seller_scope": "all_store",
-      "managed_seller_filter_applied": false
+      "seller_id_field": "seller_id",
+      "global_seller_id_substitution": false,
+      "managed_seller_filter_applied": false,
+      "creator_id_field": "author_id",
+      "creator_output_id_field": "creator_uid",
+      "product_scope": "all_store_all_products",
+      "exact_executed_industry_predicate": "seller_type_name = 'Local' AND lvl1_product_industry_local = 'Lifestyle'",
+      "ready_day_enum_validation": {
+        "seller_type_name": "Local",
+        "lvl1_product_industry_local": "Lifestyle",
+        "row_cnt": "2954111",
+        "payment_gmv_usd": "9441697.77506678",
+        "main_orders": "1780730",
+        "sellers": "32318"
+      },
+      "observed_seller_type_name_values": [
+        "Crossborder",
+        "Local"
+      ],
+      "observed_lvl1_values_on_ready_day": [
+        "",
+        "Beauty & Personal Care",
+        "Electronics",
+        "Fashion Apparel & Accessories",
+        "Fashion Non-Apparel",
+        "Grocery",
+        "Lifestyle",
+        "Mom & Babies, Health"
+      ],
+      "null_lvl2_policy": "Preserve source SQL NULL as JSON null; no code or label invented.",
+      "q4_daily_exact_predicate": "p_date BETWEEN DATE '2026-10-01' AND DATE '2026-12-22' AND seller_type_name = 'Local' AND lvl1_product_industry_local = 'Lifestyle'",
+      "seller_order_id_field": "seller_id",
+      "q4_week_rule": "Monday-based week truncated to 2026-10-01..ready_date; actual boundaries are calendar intersections, not observed sale min/max.",
+      "industry_daily_range": [
+        "2026-10-01",
+        "2026-12-22"
+      ],
+      "no_old_dashboard_values_reused": true,
+      "industry_daily_expected_days": 83,
+      "industry_daily_query_name": "industry_daily_q4",
+      "category_daily_query_name": "category_daily_q4"
     },
     "upstream_coverage": {
-      "ready_date_basis": "MIN(MAX(p_date)) across 2276014, 2260782, and 1315748; all three maxima equal 2026-12-21. Wall-clock date was not used.",
-      "scope_query_proof": {
-        "q4_rows": 213955549,
-        "q4_paid_gmv_usd": 654316680.756722,
-        "observed_exact_seller_type_name": "Local",
-        "observed_exact_lvl1_product_industry_local": "Lifestyle",
-        "managed_seller_predicate_applied": false,
-        "category_values": [
-          "Auto&Motor",
-          "Furnishings",
-          "Hobbies & Leisure",
-          "Home Functional",
-          "Home Supplies",
-          "Large Appliance",
-          "Virtual Products"
-        ],
-        "q4_scope_distinct_label_rows": 15,
-        "sql_query_name": "scope_q4_validation"
-      },
+      "ready_date_basis": "MIN(MAX(p_date)) across all three confirmed datasets; all three maxima equal 2026-12-22. Wall-clock date was not used.",
       "calendar": {
         "q4_start": "2026-10-01",
-        "q4_end": "2026-12-21",
-        "q4_day_count": 82,
+        "q4_end": "2026-12-22",
+        "q4_day_count": 83,
         "week_count": 13,
         "weeks": [
           {
@@ -251,39 +275,27 @@
           {
             "week_monday": "2026-12-21",
             "actual_start_date": "2026-12-21",
-            "actual_end_date": "2026-12-21",
-            "actual_day_count": 1
+            "actual_end_date": "2026-12-22",
+            "actual_day_count": 2
           }
         ],
+        "industry_daily_start": "2026-10-01",
+        "industry_daily_end": "2026-12-22",
+        "industry_daily_day_count": 83,
         "window_day_counts": {
-          "current": 21,
-          "prior": 21,
+          "current": 22,
+          "prior": 22,
           "l7d": 7,
           "previous_l7d": 7
-        }
-      },
-      "row_counts": {
-        "industry_windows": 4,
-        "industry_daily": 82,
-        "industry_weekly": 13,
-        "category_windows": 7,
-        "category_window_rows": 28,
-        "category_daily": 574,
-        "category_weekly": 91,
-        "sellers": 1416,
-        "seller_window_rows_returned_by_source": 5590,
-        "seller_weekly_rows_returned_by_source": 18140,
-        "seller_weekly_rows_in_payload": 18408,
-        "creators": 227,
-        "creator_daily_source_rows": 18614,
-        "creator_window_rows_in_payload": 908,
-        "creator_weekly_rows_in_payload": 2951,
-        "product_top5_seller_entries": 1416,
-        "product_top5_products": 7032,
-        "product_seller_denominator_rows": 1408
+        },
+        "category_daily_start": "2026-10-01",
+        "category_daily_end": "2026-12-22",
+        "category_daily_day_count": 83
       },
       "expected_grid": {
-        "category_daily": 574,
+        "industry_daily": 83,
+        "industry_weekly": 13,
+        "category_daily": 581,
         "category_weekly": 91,
         "category_windows": 28,
         "seller_windows": 5664,
@@ -293,6 +305,31 @@
       },
       "missing_entities": {
         "sellers_windows": {
+          "l7d": [
+            "7496179496696383540",
+            "7495804208587573653",
+            "7494398264847468317",
+            "7494792190708712730",
+            "7494755431813121412",
+            "7494614728322746538",
+            "7495920997019650098",
+            "7495890340769598256",
+            "7495992584722483916",
+            "7494379189163492663",
+            "7494379253161035601",
+            "7494364729386960536",
+            "7494374262050817238",
+            "7494378698203301032",
+            "7494378983119095695",
+            "7494379189175485749",
+            "7494386214683903545",
+            "7494795916241373835",
+            "7495154374602098901",
+            "7494842427699463885",
+            "7494605476627514503",
+            "7495071364759522262",
+            "7494590118924027073"
+          ],
           "current": [
             "7495804208587573653",
             "7494398264847468317",
@@ -326,29 +363,6 @@
             "7494842427699463885",
             "7494590118924027073"
           ],
-          "l7d": [
-            "7496179496696383540",
-            "7495804208587573653",
-            "7494398264847468317",
-            "7494792190708712730",
-            "7494755431813121412",
-            "7495920997019650098",
-            "7495890340769598256",
-            "7495992584722483916",
-            "7494379189163492663",
-            "7494379253161035601",
-            "7494364729386960536",
-            "7494374262050817238",
-            "7494378698203301032",
-            "7494378983119095695",
-            "7494379189175485749",
-            "7494386214683903545",
-            "7494795916241373835",
-            "7495154374602098901",
-            "7494842427699463885",
-            "7495071364759522262",
-            "7494590118924027073"
-          ],
           "previous_l7d": [
             "7495804208587573653",
             "7494398264847468317",
@@ -369,14 +383,10 @@
             "7494386214683903545",
             "7494795916241373835",
             "7494842427699463885",
-            "7494590118924027073",
-            "7494625997780519670",
-            "7495154359398533470",
-            "7495336779221535209",
-            "7495652317710813268"
+            "7494590118924027073"
           ]
         },
-        "sellers_weekly": {
+        "sellers_weekly_by_week_monday": {
           "2026-09-28": [
             "7494398264847468317",
             "7494395378408457294",
@@ -628,7 +638,6 @@
             "7496253036191451478"
           ],
           "2026-12-21": [
-            "7494565532422669572",
             "7496179496696383540",
             "7495804208587573653",
             "7494764689590225435",
@@ -643,14 +652,9 @@
             "7495920997019650098",
             "7495890340769598256",
             "7495992584722483916",
-            "7494200311039034518",
-            "7494221630074815723",
-            "7496137979560954507",
-            "7496261475506948502",
             "7494133464818681009",
             "7494379189163492663",
             "7494379253161035601",
-            "7496029914593921948",
             "7494364729386960536",
             "7494374262050817238",
             "7494378698203301032",
@@ -659,20 +663,17 @@
             "7494386214683903545",
             "7494795916241373835",
             "7494962915576285877",
-            "7494157115375846907",
             "7495154374602098901",
             "7494842427699463885",
             "7494626847911151688",
             "7494605476627514503",
             "7495901811375769679",
             "7495071364759522262",
-            "7494590118924027073",
-            "7496089769085995742",
-            "7495010628180871608",
-            "7496014175648582355"
+            "7494590118924027073"
           ]
         },
-        "creators_author_daily": [],
+        "creators_windows": {},
+        "creators_weekly_by_week_monday": {},
         "product_seller_denominator": [
           "7494379189163492663",
           "7494379253161035601",
@@ -692,610 +693,70 @@
           "7494378983119095695",
           "7494379189175485749",
           "7494386214683903545"
-        ],
-        "creator_payment_mix_windows_no_source_group": {
-          "current": [
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "60659767517405184",
-            "6718617107918291969",
-            "7237548015649063941",
-            "6808795268382589953"
-          ],
-          "prior": [
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "60659767517405184",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6808795268382589953"
-          ],
-          "l7d": [
-            "7269642453601780737",
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "6684152810265183234",
-            "60659767517405184",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6808795268382589953",
-            "6822922382455309313"
-          ],
-          "previous_l7d": [
-            "173830990040178688",
-            "7179289384112849921",
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "60659767517405184",
-            "7313376088087380997",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "7229812253117268998",
-            "7637129359434023957",
-            "6808795268382589953",
-            "6822922382455309313"
-          ]
-        },
-        "creator_payment_mix_weekly_no_source_group": {
-          "2026-09-28": [
-            "7414265297387176967",
-            "7157957237520057370",
-            "7410338389091795973",
-            "6786069486836483073",
-            "7269642453601780737",
-            "6570177122013298690",
-            "6879035866322551809",
-            "6684152810265183234",
-            "60659767517405184",
-            "7313376088087380997",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6822922382455309313"
-          ],
-          "2026-10-05": [
-            "7410338389091795973",
-            "6786069486836483073",
-            "7269642453601780737",
-            "6570177122013298690",
-            "6879035866322551809",
-            "6684152810265183234",
-            "60659767517405184",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6822922382455309313"
-          ],
-          "2026-10-12": [
-            "7269642453601780737",
-            "6570177122013298690",
-            "6879035866322551809",
-            "6684152810265183234",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6808795268382589953",
-            "6822922382455309313"
-          ],
-          "2026-10-19": [
-            "7269642453601780737",
-            "6570177122013298690",
-            "6879035866322551809",
-            "6684152810265183234",
-            "7313376088087380997",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6822922382455309313"
-          ],
-          "2026-10-26": [
-            "7269642453601780737",
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "6553109958375751682",
-            "6684152810265183234",
-            "60659767517405184",
-            "7313376088087380997",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6808795268382589953",
-            "6822922382455309313"
-          ],
-          "2026-11-02": [
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "6553109958375751682",
-            "60659767517405184",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6808795268382589953",
-            "6822922382455309313"
-          ],
-          "2026-11-09": [
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "60659767517405184",
-            "7313376088087380997",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6808795268382589953",
-            "6822922382455309313"
-          ],
-          "2026-11-16": [
-            "7208507287727490053",
-            "7269642453601780737",
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "6684152810265183234",
-            "60659767517405184",
-            "7313376088087380997",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6758049854628660225",
-            "7637129359434023957",
-            "6808795268382589953"
-          ],
-          "2026-11-23": [
-            "6575793909703065602",
-            "7269642453601780737",
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "7313376088087380997",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "7637129359434023957",
-            "6808795268382589953",
-            "6822922382455309313"
-          ],
-          "2026-11-30": [
-            "6575793909703065602",
-            "7179289384112849921",
-            "7269642453601780737",
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "6684152810265183234",
-            "60659767517405184",
-            "6718617107918291969",
-            "7237548015649063941",
-            "6808795268382589953"
-          ],
-          "2026-12-07": [
-            "173830990040178688",
-            "7179289384112849921",
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "60659767517405184",
-            "7313376088087380997",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "7229812253117268998",
-            "7637129359434023957",
-            "6808795268382589953",
-            "6822922382455309313"
-          ],
-          "2026-12-14": [
-            "7269642453601780737",
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "6684152810265183234",
-            "60659767517405184",
-            "7313376088087380997",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6808795268382589953",
-            "6822922382455309313"
-          ],
-          "2026-12-21": [
-            "7612083922717017095",
-            "7414265297387176967",
-            "173830990040178688",
-            "6931604522364224513",
-            "7410338389091795973",
-            "6575793909703065602",
-            "7179289384112849921",
-            "6786069486836483073",
-            "7269642453601780737",
-            "6570177122013298690",
-            "7379844245580465157",
-            "6879035866322551809",
-            "6553109958375751682",
-            "6684152810265183234",
-            "60659767517405184",
-            "6718617107918291969",
-            "7237548015649063941",
-            "7179930605344572442",
-            "6843207457309770754",
-            "7637129359434023957",
-            "6808795268382589953",
-            "6822922382455309313"
-          ]
-        },
-        "policy": "No source group means covered=false and all relevant metric facts null. No missing seller/creator/product entity was removed or replaced by zero."
+        ]
       },
-      "missing_category_cells": {
-        "daily": [],
-        "weekly": [],
-        "windows": []
+      "missing_counts": {
+        "seller_window_cells": 72,
+        "seller_weekly_cells": 258,
+        "creator_window_cells": 0,
+        "creator_weekly_cells": 0,
+        "product_sellers_without_current_or_prior_group": 8,
+        "product_sellers_with_empty_products": 8
       },
-      "category_null_metric_cells": [
-        {
-          "grain": "category_daily",
-          "category_name": "Virtual Products",
-          "field": "live_gmv_usd",
-          "date": "2026-10-12",
-          "reason": "A source aggregation group exists, but the governed/source measure returned SQL NULL; preserved as null, not zero."
-        },
-        {
-          "grain": "category_daily",
-          "category_name": "Virtual Products",
-          "field": "live_gmv_usd",
-          "date": "2026-11-22",
-          "reason": "A source aggregation group exists, but the governed/source measure returned SQL NULL; preserved as null, not zero."
-        },
-        {
-          "grain": "category_daily",
-          "category_name": "Virtual Products",
-          "field": "video_gmv_usd",
-          "date": "2026-11-28",
-          "reason": "A source aggregation group exists, but the governed/source measure returned SQL NULL; preserved as null, not zero."
-        },
-        {
-          "grain": "category_daily",
-          "category_name": "Virtual Products",
-          "field": "video_gmv_usd",
-          "date": "2026-11-29",
-          "reason": "A source aggregation group exists, but the governed/source measure returned SQL NULL; preserved as null, not zero."
-        },
-        {
-          "grain": "category_daily",
-          "category_name": "Virtual Products",
-          "field": "video_gmv_usd",
-          "date": "2026-12-01",
-          "reason": "A source aggregation group exists, but the governed/source measure returned SQL NULL; preserved as null, not zero."
-        },
-        {
-          "grain": "category_daily",
-          "category_name": "Virtual Products",
-          "field": "video_gmv_usd",
-          "date": "2026-12-04",
-          "reason": "A source aggregation group exists, but the governed/source measure returned SQL NULL; preserved as null, not zero."
-        },
-        {
-          "grain": "category_daily",
-          "category_name": "Virtual Products",
-          "field": "video_gmv_usd",
-          "date": "2026-12-15",
-          "reason": "A source aggregation group exists, but the governed/source measure returned SQL NULL; preserved as null, not zero."
-        },
-        {
-          "grain": "category_daily",
-          "category_name": "Virtual Products",
-          "field": "live_gmv_usd",
-          "date": "2026-12-16",
-          "reason": "A source aggregation group exists, but the governed/source measure returned SQL NULL; preserved as null, not zero."
-        }
-      ],
-      "seller_null_metric_cell_counts": {
-        "windows": {
-          "current": {
-            "live_gmv_usd": 193,
-            "video_gmv_usd": 18,
-            "affiliate_gmv_usd": 40
-          },
-          "prior": {
-            "live_gmv_usd": 184,
-            "video_gmv_usd": 22,
-            "product_card_gmv_usd": 2,
-            "affiliate_gmv_usd": 36,
-            "self_selling_gmv_usd": 3
-          },
-          "l7d": {
-            "live_gmv_usd": 338,
-            "video_gmv_usd": 26,
-            "affiliate_gmv_usd": 43,
-            "self_selling_gmv_usd": 2
-          },
-          "previous_l7d": {
-            "live_gmv_usd": 292,
-            "video_gmv_usd": 28,
-            "affiliate_gmv_usd": 40
-          }
-        },
-        "weekly": {
-          "2026-09-28": {
-            "live_gmv_usd": 334,
-            "video_gmv_usd": 45,
-            "product_card_gmv_usd": 3,
-            "affiliate_gmv_usd": 40,
-            "self_selling_gmv_usd": 4
-          },
-          "2026-10-05": {
-            "live_gmv_usd": 265,
-            "video_gmv_usd": 30,
-            "product_card_gmv_usd": 2,
-            "affiliate_gmv_usd": 38
-          },
-          "2026-10-12": {
-            "live_gmv_usd": 258,
-            "video_gmv_usd": 32,
-            "product_card_gmv_usd": 3,
-            "affiliate_gmv_usd": 42,
-            "self_selling_gmv_usd": 2
-          },
-          "2026-10-19": {
-            "live_gmv_usd": 290,
-            "video_gmv_usd": 26,
-            "product_card_gmv_usd": 1,
-            "affiliate_gmv_usd": 42
-          },
-          "2026-10-26": {
-            "live_gmv_usd": 284,
-            "video_gmv_usd": 33,
-            "affiliate_gmv_usd": 42
-          },
-          "2026-11-02": {
-            "live_gmv_usd": 300,
-            "video_gmv_usd": 28,
-            "product_card_gmv_usd": 1,
-            "affiliate_gmv_usd": 40,
-            "self_selling_gmv_usd": 3
-          },
-          "2026-11-09": {
-            "live_gmv_usd": 268,
-            "video_gmv_usd": 26,
-            "product_card_gmv_usd": 1,
-            "affiliate_gmv_usd": 42,
-            "self_selling_gmv_usd": 2
-          },
-          "2026-11-16": {
-            "live_gmv_usd": 321,
-            "video_gmv_usd": 28,
-            "product_card_gmv_usd": 2,
-            "affiliate_gmv_usd": 42,
-            "self_selling_gmv_usd": 1
-          },
-          "2026-11-23": {
-            "live_gmv_usd": 316,
-            "video_gmv_usd": 22,
-            "product_card_gmv_usd": 2,
-            "affiliate_gmv_usd": 40,
-            "self_selling_gmv_usd": 1
-          },
-          "2026-11-30": {
-            "live_gmv_usd": 291,
-            "video_gmv_usd": 27,
-            "affiliate_gmv_usd": 42,
-            "self_selling_gmv_usd": 1
-          },
-          "2026-12-07": {
-            "live_gmv_usd": 289,
-            "video_gmv_usd": 29,
-            "affiliate_gmv_usd": 41,
-            "self_selling_gmv_usd": 2
-          },
-          "2026-12-14": {
-            "live_gmv_usd": 337,
-            "video_gmv_usd": 23,
-            "product_card_gmv_usd": 1,
-            "affiliate_gmv_usd": 41,
-            "self_selling_gmv_usd": 2
-          },
-          "2026-12-21": {
-            "live_gmv_usd": 620,
-            "video_gmv_usd": 50,
-            "product_card_gmv_usd": 2,
-            "affiliate_gmv_usd": 49,
-            "self_selling_gmv_usd": 15
-          }
-        },
-        "note": "Counts apply only to source-covered rows. Blank governed measures remain null in the payload; they are not zero-filled."
+      "missing_category_cells": [],
+      "null_metric_cells_in_source_covered_rows": {
+        "seller_windows": 1278,
+        "seller_weekly": 5033,
+        "product_top5_ranked": 264,
+        "category_daily_q4": 8
       },
-      "valid_zero_facts": {
-        "policy": "Numeric zero is retained only when the source aggregation group exists and the returned value is exactly zero. Absent groups and absent prior product joins remain null.",
-        "explicit_zero_cells": [
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-10-08",
-            "field": "live_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-10-28",
-            "field": "video_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-11-01",
-            "field": "live_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-11-02",
-            "field": "live_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-11-07",
-            "field": "live_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-11-27",
-            "field": "video_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-12-06",
-            "field": "video_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-12-07",
-            "field": "video_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-12-11",
-            "field": "video_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "category_name": "Virtual Products",
-            "date": "2026-12-16",
-            "field": "video_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          },
-          {
-            "seller_id": "7495764059453360958",
-            "week_monday": "2026-12-21",
-            "field": "self_selling_gmv_usd",
-            "value": 0,
-            "proof": "Returned numeric 0 from a source aggregation row; not a missing-entity fill."
-          }
-        ],
-        "explicit_zero_cell_count": 11,
-        "creator_aggregated_zero_counts": {
-          "windows": {
-            "paid_gmv_usd": 40,
-            "paid_main_orders": 40,
-            "live_gmv_usd": 237,
-            "video_gmv_usd": 77,
-            "product_card_gmv_usd": 223,
-            "affiliate_gmv_usd": 0,
-            "self_selling_gmv_usd": 0,
-            "live_session_count": 295,
-            "live_duration_hours": 295,
-            "video_publish_count": 175
-          },
-          "weekly": {
-            "paid_gmv_usd": 161,
-            "paid_main_orders": 161,
-            "live_gmv_usd": 911,
-            "video_gmv_usd": 338,
-            "product_card_gmv_usd": 1149,
-            "affiliate_gmv_usd": 0,
-            "self_selling_gmv_usd": 0,
-            "live_session_count": 1069,
-            "live_duration_hours": 1069,
-            "video_publish_count": 719
-          }
-        },
-        "product_top5_zero_counts": {
-          "current_gmv": 76,
-          "prior_gmv": 251,
-          "current_main_orders": 76,
-          "prior_main_orders": 251,
-          "current_sub_orders": 76,
-          "prior_sub_orders": 251,
-          "current_sku_orders": 76,
-          "prior_sku_orders": 251,
-          "current_impressions": 31,
-          "prior_impressions": 30,
-          "current_page_views": 57,
-          "prior_page_views": 69,
-          "current_clicks": 50,
-          "prior_clicks": 66
-        }
+      "explicit_source_zero_metric_cells": {
+        "seller_weekly": 1,
+        "creator_windows": 1388,
+        "creator_weekly": 5492,
+        "product_top5_ranked": 1422,
+        "category_daily_q4": 10
       },
+      "zero_null_audit_csv": "null_zero_cell_audit.csv",
+      "absence_policy": "No source group means covered=false and business metric values null. A source group with SQL NULL remains null. Numeric zero is retained only when returned by the source aggregation. Coverage/count fields such as current_product_count may be zero as lookup metadata, not as fabricated business GMV or orders.",
       "roster_validation": {
         "seller_count": 1416,
         "creator_count": 227,
         "seller_ordered_sha256": "c84a4e09896847d8351018228c16a7e19d21766a6c4bbaa3db53528bd9a515dc",
         "creator_ordered_sha256": "349d66b195e5cae507b648b2acf9386e7ebdf9e3408fcf406bf2010948f14cd1",
-        "seller_exact_order_and_no_extras": true,
-        "creator_exact_order_and_no_extras": true,
+        "exact_order_preserved": true,
         "all_ids_serialized_as_strings": true
       },
       "product_ranking_validation": {
-        "sellers_with_current_product_rows": 1408,
-        "sellers_without_current_product_rows": 8,
-        "top5_rank_counts": {
+        "all_1416_sellers_present": true,
+        "max_products_per_seller": 5,
+        "rank_counts": {
           "1": 1408,
           "2": 1408,
           "3": 1408,
           "4": 1405,
           "5": 1403
         },
-        "all_sellers_have_one_entry": true,
-        "max_products_per_seller": 5,
-        "all_rank_sequences_contiguous_and_tiebreak_validated": true,
-        "prior_gmv_null_cells": 68,
-        "prior_metric_absences_left_null": true,
-        "truncated_full_product_export_excluded": {
-          "query_name": "products_current_prior",
-          "rows_in_saved_csv": 100000,
-          "reason": "The independent full-product result reached the 100,000-row response cap and was not used for ranking, denominators, or validation. The complete set-based products_top5_ranked query was used instead."
-        }
+        "returned_product_count_equals_min_current_product_count_5_for_every_seller": true,
+        "all_rank_sequences_and_gmv_tiebreaks_validated": true,
+        "denominator_is_all_store_current_mtd_cl_pay_gmv": true,
+        "denominator_is_not_top5_subtotal": true,
+        "global_topn_used": false,
+        "sampling_used": false,
+        "full_product_result_used": false,
+        "ranking_executed_inside_complete_set_based_sql": true
       },
-      "payload_validation": {
-        "json_parse_and_finite_numbers": "enforced by json.dump(allow_nan=False)",
-        "industry_q4_complete": true,
-        "category_q4_complete": true,
-        "identical_seller_creator_weekly_calendar": true,
-        "four_exact_windows_per_seller_and_creator": true,
-        "one_product_top5_entry_per_exact_seller": true,
-        "dashboard_derived_growth_rates_included": false,
-        "derived_metrics_not_computed": [
-          "DGMV",
-          "growth",
-          "CTR",
-          "click-to-order rate",
-          "AOV",
-          "GMV mix"
-        ]
-      },
-      "query_execution_summary": {
-        "queries": 24,
-        "all_successful": true,
-        "all_results_below_row_cap": true,
-        "source_payload_sha256": "302ce4ccde24341e7e04ac9383eef27df5e0b63793a9bb6c30186da6139d5aaa"
-      }
+      "unavailable_datasets": [],
+      "permission_notes": [],
+      "q4_daily_null_category_observed": false,
+      "null_lvl2_policy": "Preserve source SQL NULL as JSON null; no code or label invented.",
+      "daily_absence_policy": "Every calendar date and category x date is emitted. If a source group is absent, covered=false and all business metrics/source_row_count are null; no zero fill. In this run all 83 industry dates and all 581 category-date groups were present. A present group with SQL NULL in a nullable additive metric remains null while covered=true."
     },
     "industry_category_validation": {
       "status": "PASS",
       "scope": "PH Local Lifestyle",
       "source_group_count": 7,
-      "source_rows": 574,
+      "source_rows": 581,
       "category_count": 9,
       "absent_source_groups": [
         "Mom & Babies",
@@ -1321,81 +782,82 @@
   "coverage": {
     "current": 1401,
     "prior": 1402,
-    "l7d": 1395,
-    "previous_l7d": 1392
+    "l7d": 1393,
+    "previous_l7d": 1396
   },
   "sources": {
     "2276014": {
-      "accessible": true,
-      "ready_date": "2026-12-21",
-      "partition_field": "p_date",
-      "rows_on_ready_partition": 13476059,
-      "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2276014?appId=555771",
+      "dataset_id": "2276014",
       "dataset_name": "[PH-GI] Payment Orders",
-      "verification": {
-        "max_p_date": "2026-12-21",
+      "source": "Aeolus dataset 2276014",
+      "accessible": true,
+      "ready_date": "2026-12-22",
+      "source_ready_date": "2026-12-22",
+      "partition_field": "p_date",
+      "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2276014?appId=555771",
+      "permission_application_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2276014?appId=555771",
+      "permission_note": "Dataset queried successfully; no permission application was needed. The asset entry is also the real access/request entry if permissions change.",
+      "evidence": {
+        "max_p_date": "2026-12-22",
+        "max_date_query_name": "ready_payment_max",
         "ready_partition_nonempty": true,
-        "ready_partition_rows": 13476059,
+        "ready_partition_rows": 12248734,
         "required_field_nonnull_counts": {
-          "paid_gmv_nonnull": 13476059,
-          "main_order_nonnull": 13476059,
-          "seller_nonnull": 13476059
+          "paid_gmv_nonnull": 12248734,
+          "main_order_nonnull": 12248734,
+          "seller_nonnull": 12248734,
+          "lvl2_nonnull": 12248733
         },
-        "q4_partition_days_verified": 82,
-        "q4_all_days_nonempty": true
+        "completeness_query_name": "ready_payment_completeness"
       }
     },
     "2260782": {
-      "accessible": true,
-      "ready_date": "2026-12-21",
-      "partition_field": "p_date",
-      "rows_on_ready_partition": 16393309,
-      "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2260782?appId=555771",
+      "dataset_id": "2260782",
       "dataset_name": "[PH-GI] Author Details",
-      "verification": {
-        "max_p_date": "2026-12-21",
+      "source": "Aeolus dataset 2260782",
+      "accessible": true,
+      "ready_date": "2026-12-22",
+      "source_ready_date": "2026-12-22",
+      "partition_field": "p_date",
+      "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2260782?appId=555771",
+      "permission_application_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/2260782?appId=555771",
+      "permission_note": "Dataset queried successfully; no permission application was needed. The asset entry is also the real access/request entry if permissions change.",
+      "evidence": {
+        "max_p_date": "2026-12-22",
+        "max_date_query_name": "ready_author_max",
         "ready_partition_nonempty": true,
-        "ready_partition_rows": 16393309,
+        "ready_partition_rows": 16405386,
         "required_field_nonnull_counts": {
-          "author_nonnull": 16393309,
-          "cl_pay_gmv_nonnull": 16393309,
-          "cl_pay_main_order_cnt_nonnull": 16393309,
-          "cl_pay_live_gmv_nonnull": 16393309,
-          "cl_pay_video_gmv_nonnull": 16393309,
-          "cl_pay_window_gmv_nonnull": 16393309,
-          "ec_live_cnt_nonnull": 16393309,
-          "ec_live_hours_nonnull": 16393309,
-          "publish_ec_video_cnt_nonnull": 16393309
+          "author_nonnull": 16405386,
+          "paid_gmv_nonnull": 16405386,
+          "main_orders_nonnull": 16405386
         },
-        "q4_partition_days_verified": 82,
-        "q4_all_days_nonempty": true
+        "completeness_query_name": "ready_author_completeness"
       }
     },
     "1315748": {
+      "dataset_id": "1315748",
+      "dataset_name": "PH Product Detail Dataset",
+      "source": "Aeolus dataset 1315748",
       "accessible": true,
-      "ready_date": "2026-12-21",
+      "ready_date": "2026-12-22",
+      "source_ready_date": "2026-12-22",
       "partition_field": "p_date",
-      "rows_on_ready_partition": 128181464,
       "asset_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/1315748?appId=555771",
-      "dataset_name": "PH Product Detail Dataset (Product Detail)",
-      "verification": {
-        "max_p_date": "2026-12-21",
+      "permission_application_url": "https://aeolus-va.bytedance.net/aeolus/pages/dataManage/detail/1315748?appId=555771",
+      "permission_note": "Dataset queried successfully; no permission application was needed. The asset entry is also the real access/request entry if permissions change.",
+      "evidence": {
+        "max_p_date": "2026-12-22",
+        "max_date_query_name": "ready_product_max",
         "ready_partition_nonempty": true,
-        "ready_partition_rows": 128181464,
+        "ready_partition_rows": 128298625,
         "required_field_nonnull_counts": {
-          "seller_nonnull": 128181464,
-          "product_nonnull": 128181464,
-          "product_name_nonnull": 128181464,
-          "gmv_nonnull": 128181464,
-          "main_orders_nonnull": 128181464,
-          "sub_orders_nonnull": 128181464,
-          "sku_orders_nonnull": 128181464,
-          "impressions_nonnull": 128181464,
-          "page_views_nonnull": 128181464,
-          "clicks_nonnull": 128181464
+          "seller_nonnull": 128298625,
+          "product_nonnull": 128298625,
+          "paid_gmv_nonnull": 128298625,
+          "main_orders_nonnull": 128298625
         },
-        "current_and_prior_mtd_partition_days_verified": 51,
-        "mtd_all_days_nonempty_and_gmv_nonnull": true
+        "completeness_query_name": "ready_product_completeness"
       }
     }
   },
@@ -1403,16 +865,16 @@
   "product_rows": 7032,
   "exact_seller_roster_preserved": true,
   "exact_creator_roster_preserved": true,
-  "index_sha256": "fe16d19276bb4a7f47bc0e7d49fd21b29e9b1103de3fb26fc765c89d4af02c56",
-  "dashboard_data_sha256": "2546849f11f14a17beb92fd0e5f7a7958bb78376ae410f9d2e14c1fdf081bec7",
-  "products_sha256": "a5528ebcdaa6506e475822c3d8e04dac874af957d89a323f688d70da40d0425f",
-  "data_sha256": "2546849f11f14a17beb92fd0e5f7a7958bb78376ae410f9d2e14c1fdf081bec7",
-  "source_payload_sha256": "20f6b47b4653006ae54645510732cc6eaa558ff9c8d445b637a3431bef5b1f35",
+  "index_sha256": "c6e8fa5c325b1ad132dcd9d77b56284fe4580de6260d96f94d4a3b4bfafada59",
+  "dashboard_data_sha256": "40568e78e897eddbc1ebb0044ac68b72e8bbaaa6800fbf4b4e8ae845b918ba32",
+  "products_sha256": "1476e3e557b066744296d00703a659a332611e7abfd33182095b5f67a65a391e",
+  "data_sha256": "40568e78e897eddbc1ebb0044ac68b72e8bbaaa6800fbf4b4e8ae845b918ba32",
+  "source_payload_sha256": "217e479b86346a8601adb4388b7bd3efb15b3e37e1650f8e4b3d7b33a403a530",
   "seller_coverage": {
     "current": 1401,
     "prior": 1402,
-    "l7d": 1395,
-    "previous_l7d": 1392
+    "l7d": 1393,
+    "previous_l7d": 1396
   },
   "creator_coverage": {
     "current": 227,
@@ -1425,31 +887,6 @@
     "2260782",
     "1315748"
   ],
-  "status": "PREPUBLICATION_VALIDATED",
-  "publication_gate": "Must separately pass JS, runtime, browser, all data gates and GitHub Actions/HTTP checks.",
-  "prepublication_validation": {
-    "data_verification": "PASS",
-    "seller_formula_checks": 5664,
-    "runtime_checks": 731,
-    "computed_style_cells": 156535,
-    "unit_tests": 27,
-    "filter_combination_cases": 486,
-    "csv_cases": 6,
-    "local_http": {
-      "status": "PASS",
-      "url": "http://127.0.0.1:44677/",
-      "http_status": 200,
-      "ready_date": "2026-12-21",
-      "index_sha256": "fe16d19276bb4a7f47bc0e7d49fd21b29e9b1103de3fb26fc765c89d4af02c56",
-      "loading_overlay_disappeared": true,
-      "seller_table_rendered": true,
-      "english_interface": true,
-      "attempt": 1
-    },
-    "locked_previous_release": {
-      "run_id": 50210811884,
-      "sha": "8bf2ec5a566d61162d33838e005acc1e369fdc69",
-      "deployment_id": 8652022248
-    }
-  }
+  "status": "CANDIDATE_UNPUBLISHED",
+  "publication_gate": "Must separately pass JS, runtime, browser, all data gates and GitHub Actions/HTTP checks."
 }
