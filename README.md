@@ -2,15 +2,15 @@
 
 Static English PH Local Lifestyle dashboard deployed from the main branch through GitHub Pages.
 
-## Current verified snapshot — December 22, 2026
+## Current verified snapshot — December 28, 2026
 
-- Data ready through **2026-12-22** across Payment Orders, Author Details and Product Detail.
-- Current MTD: December 1–22; prior equal-day MTD: November 1–22. L7D: December 16–22; previous L7D: December 9–15.
+- Data ready through **2026-12-28** across Payment Orders, Author Details and Product Detail.
+- Current MTD: December 1–28; prior equal-day MTD: November 1–28. L7D: December 22–28; previous L7D: December 15–21.
 - The exact 1,416-Seller and 227-Creator rosters and fixed AM/CM ownership are preserved. Industry and categories cover the whole PH Local Lifestyle industry; Seller metrics cover each whole store, not only Lifestyle products.
-- Overview, Category, AM/CM, Seller/Creator and Channel & Selling Mix consume verified Q4 weekly data from October 1 through December 22. Monday weeks are clipped to the actual reporting scope; DGMV divides by calendar days, not active sales days.
-- Seller window coverage: current MTD 1,401, prior MTD 1,402, L7D 1,393, previous L7D 1,396. All 1,416 identities remain present. Uncovered facts stay blank, never zero or copied from historical snapshots. Creator coverage is 227 in each window.
+- Overview, Category, AM/CM, Seller/Creator and Channel & Selling Mix consume verified Q4 weekly data from October 1 through December 28. Monday weeks are clipped to the actual reporting scope; DGMV divides by calendar days, not active sales days.
+- Seller window coverage: current MTD 1,401, prior MTD 1,402, L7D 1,391, previous L7D 1,395. All 1,416 identities remain present. Uncovered facts stay blank, never zero or copied from historical snapshots. Creator paid-GMV coverage: current MTD 220, prior MTD 220, L7D 213, previous L7D 216. All 227 Creator identities remain present; missing transaction facts are blank.
 - Top Products has 7,032 source-ranked rows across 1,408 Sellers, with an entry for every Seller. Eight Sellers without current product-source rows retain empty arrays and null denominators. Each store has at most five products, sorted by current Paid GMV descending, product ID ascending on ties.
-- Products compare the same current Top 5 IDs with November 1–22. Paid main orders are used for orders, Click-to-Order Rate and AOV. GMV Mix uses full all-product Seller Paid GMV from Product Detail, not the Top 5 sum. Missing prior facts and undefined rates stay blank.
+- Products compare the same current Top 5 IDs with November 1–28. Paid main orders are used for orders, Click-to-Order Rate and AOV. GMV Mix uses full all-product Seller Paid GMV from Product Detail, not the Top 5 sum. Missing prior facts and undefined rates stay blank.
 - Seven actual Local L2 groups plus Total reconcile to industry daily, weekly and window GMV. Mom & Babies and missing-L2 groups retained from the existing layout remain blank: no rows were returned in the checked scope. Distinct main orders are not additive across categories.
 - Affiliate and Self-Selling use the source split; unclassified selling-type orders are excluded from both. Their sum is not normalized to total GMV and no complement is inferred. Incomplete AM/CM group facts disclose coverage; incomplete comparisons stay blank.
 
@@ -40,13 +40,13 @@ scripts/refresh_dashboard.py builds from a newly source-verified complete export
 Run:
 
 ```bash
-python3 scripts/validate_dashboard.py --expected-ready-date 2026-12-22
+python3 scripts/validate_dashboard.py --expected-ready-date 2026-12-28
 python3 -m unittest discover -s scripts/tests -p 'test_*.py'
 python3 scripts/check_http_page.py --serve-local --attempts 1
 ```
 
-The December 22 candidate passed independent verification of 5,664 Seller core formulas, product rates and raw values, all runtime checks, all 31 tests, 486 filter combinations, six full-filter CSV cases, computed typography/alignment checks and real HTTP/browser loading. Added rendered-field mapping checks for every Seller core-field cell and Top Products metric, including explicit null/zero and swapped-field regression fixtures. All 24 returned query contracts were checked against raw CSV/SQL hashes and row counts before building.
+The December 28 candidate passed independent verification of 5,664 Seller core formulas, product rates and raw values, all runtime checks, all 31 tests, 486 filter combinations, six full-filter CSV cases, computed typography/alignment checks and real HTTP/browser loading. Added rendered-field mapping checks for every Seller core-field cell and Top Products metric, including explicit null/zero and swapped-field regression fixtures. The complete fresh export includes original queries, verified source dates, USD definitions and coverage. An independent Python audit passed 79,266 checks against raw returned values; all Seller core formulas, exact rosters and product row mappings were checked before staging. Creator transactions come from Payment Orders; LIVE duration, sessions and publishing come from Author Details. That split is preserved in the source metadata.
 
 Pushes to main trigger the Pages workflow. It repeats all gates before deployment, serializes releases, locks the latest independently verified successful Pages SHA and stages its exact published assets and manifest. No verified predecessor means no deployment. A failed candidate live HTTP/hash/browser check triggers restoration and independent validation against the locked predecessor manifest; the release stays failed even after successful restoration. Platform outages, permission loss or manual cancellation can still require intervention.
 
-The page Validate & Deploy action revalidates/redeploys the existing snapshot; it does not acquire new data. A true daily refresh must run data acquisition and these gates, not merely redeploy a stale snapshot. No unattended daily source-acquisition schedule is configured: the repository currently has no source-acquisition credentials. This release refreshes the latest verified snapshot; it does not claim daily automation.
+The page Validate & Deploy action revalidates/redeploys the existing snapshot; it does not acquire new data. A true daily refresh must run data acquisition and these gates, not merely redeploy a stale snapshot. The existing authorized Tiko task “PH Lifestyle Dashboard Daily Update” is enabled daily at 10:00 Asia/Shanghai, through November 29, 2027, with the full refresh and fail-closed publication requirements. It is not a GitHub cron: the repository itself has no data-source credentials or unattended acquisition workflow. Each triggered run must independently acquire fresh data and pass all gates; failures do not authorize publishing stale or fabricated data.

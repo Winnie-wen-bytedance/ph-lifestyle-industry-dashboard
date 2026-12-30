@@ -393,6 +393,16 @@ def creator_rows(p,b,windows,schedule):
         qw=weekly_rows(row.get('weekly',[]),schedule)
         proof=source_proof('2260782',p['ready_date'],windows,raw,
                            {w:covered(raw[w]) and ws[w]['gmv_usd'] is not None for w in WINDOWS})
+        # This export may use Payment Orders for transactions and Author Details
+        # for content. Preserve the verified split instead of mislabelling GMV.
+        creator_sources=p.get('metric_sources',{}).get('creator')
+        if creator_sources:
+            require(creator_sources.get('transactions') in DATASETS and
+                    creator_sources.get('content') in DATASETS,
+                    'Unverified Creator metric source dataset')
+            proof['source_dataset_id']=creator_sources['transactions']
+            proof['source_dataset_ids']=list(dict.fromkeys(creator_sources.values()))
+            proof['metric_sources']=creator_sources
         creators.append({'id':uid,'current':ws['current'],'baseline':ws['prior'],
                          'l7dCurrent':ws['l7d'],'l7dBaseline':ws['previous_l7d'],
                          **core(ws,span(windows['current'])),'q4Weekly':qw,'sourceProof':proof})
