@@ -137,6 +137,34 @@ def expected_windows(ready):
             'l7d': (ready-timedelta(days=6), ready),
             'previous_l7d': (ready-timedelta(days=13), ready-timedelta(days=7))}
 
+def weekly_history_start(p, b, ready):
+    """Keep the established reporting start, including across calendar years.
+
+    Explicit declarations may confirm the baseline start, never silently shift it.
+    Monday week keys are not reporting starts: the first week can be clipped.
+    """
+    declared = []
+    for label, obj in [('input', p), ('input scope', p.get('scope', {})),
+                       ('input contract', p.get('builder_contract', {})),
+                       ('baseline metadata', b.get('meta', {})),
+                       ('baseline scope', b.get('sourceCoverage', {}).get('verified_scope', {}))]:
+        if 'weekly_history_start' in obj:
+            value = obj['weekly_history_start']
+            require(isinstance(value, str), label+' weekly_history_start must be an ISO date')
+            declared.append((label, date.fromisoformat(value)))
+    rows = b.get('weekly', [])
+    require(isinstance(rows, list) and rows, 'Baseline actual first-week reporting start missing')
+    first_week = rows[0]
+    starts = [date.fromisoformat(first_week[key]) for key in
+              ('start_date', 'start', 'data_start_in_scope', 'actual_start_date') if first_week.get(key)]
+    require(starts and len(set(starts)) == 1, 'Baseline first-week actual start missing or conflicting')
+    baseline_start = starts[0]
+    require(all(value == baseline_start for _, value in declared),
+            'weekly_history_start differs from established baseline reporting start')
+    require(baseline_start <= ready, 'Weekly history starts after ready date')
+    return baseline_start
+
+
 def window_objects(v):
     require(isinstance(v, (list, dict)), 'Missing aggregate window matrix')
     pairs = [(first(r, ('window','period')), r) for r in v] if isinstance(v,list) else v.items()
@@ -482,7 +510,7 @@ def category_build(p,b,windows,schedule):
         require(w not in grouped[label],'Duplicate category window; never sum conflicting IDs')
         grouped[label][w]=row;identity[label]=(code,source)
     require(grouped,'No category source rows')
-    absent_groups=sorted(allowed-set(grouped))
+    absent_groups=sorted(label for label in allowed if label not in grouped or not any(covered(row) for row in grouped[label].values()))
     for label in absent_groups:
         grouped[label]={}
         identity[label]=(None,None if label=='Unclassified (source L2 missing)' else label)
@@ -679,16 +707,17 @@ def build(p,b,input_sha):
     iw=window_objects(p.get('industry_windows',[]))
     require(set(iw)==set(WINDOWS),'Industry missing window aggregate')
     for w,row in iw.items():require(metrics(row)['gmv_usd'] is not None,'Industry aggregate is missing '+w)
+    history_start=weekly_history_start(p,b,ready)
     schedule=weekly_rows(p.get('industry_weekly',[]))
-    require(schedule[0]['start']==ready.replace(month=10,day=1).isoformat(),
-            'Q4 weekly schedule must start October 1 of ready year')
+    require(schedule[0]['start']==history_start.isoformat(),
+            'Weekly schedule must start at the established weekly_history_start')
     require(schedule[-1]['end']==ready.isoformat(),'Weekly schedule does not reach ready date')
     daily=p.get('industry_daily');require(isinstance(daily,list),'Industry daily source missing')
     dts=[r.get('date') for r in daily]
     require(len(dts)==len(set(dts)),'Industry duplicate daily dates')
-    expect=[(date.fromisoformat(schedule[0]['start'])+timedelta(days=i)).isoformat()
-            for i in range(span((date.fromisoformat(schedule[0]['start']),ready)))]
-    require(sorted(dts)==expect,'Industry Q4 daily source incomplete or future-dated')
+    expect=[(history_start+timedelta(days=i)).isoformat()
+            for i in range(span((history_start,ready)))]
+    require(sorted(dts)==expect,'Industry weekly-history daily source incomplete or future-dated')
     dm={r['date']:r for r in daily}
     for row in schedule:
         start,end=date.fromisoformat(row['start']),date.fromisoformat(row['end'])
@@ -726,7 +755,8 @@ def build(p,b,input_sha):
         for key in ('live','video','productCard','affiliate','selfSelling'):v[key+'Share']=ratio(v[key],v['total'])
         mixweeks.append(v)
     mix={'title':'Channel & Selling Mix — Q4 Weekly Trend','subtitle':'PH Local Lifestyle',
-         'readyThrough':p['ready_date'],'valueUnit':'USD','shareUnit':'ratio',
+         'readyThrough':p['ready_date'],'weekly_history_start':history_start.isoformat(),
+         'valueUnit':'USD','shareUnit':'ratio',
          'partialWeeks':[w['label'] for w in mixweeks if w['partialWeek']],
          'series':b['weeklyMix']['series'],'weeks':mixweeks,'source_dataset_id':'2276014',
          'selling_rule':p.get('metric_definitions',{}).get('selling_mix',
@@ -745,6 +775,7 @@ def build(p,b,input_sha):
     ccount={w:sum(s[k]['gmv_usd'] is not None for s in creators) for w,k in
             [('current','current'),('prior','baseline'),('l7d','l7dCurrent'),('previous_l7d','l7dBaseline')]}
     published_scope={k:v for k,v in scope.items() if k!='seller_weekly_query_proof'}
+    published_scope['weekly_history_start']=history_start.isoformat()
     weekly_proof=scope.get('seller_weekly_query_proof')
     if weekly_proof:
         published_scope['seller_weekly_query_verified']=True
@@ -770,6 +801,7 @@ def build(p,b,input_sha):
     meta.update(industry='Lifestyle',sellerType='Local',region='PH',shopCount=len(shops),
                 creatorCount=len(creators),current=text_window(windows['current']),
                 baseline=text_window(windows['prior']),readyTime=p['ready_date'],
+                weekly_history_start=history_start.isoformat(),
                 scopeNote='PH Local Lifestyle industry total; Seller/Creator tables use exact fixed rosters. '
                           'Known-fact subtotals show coverage; missing facts stay blank.',
                 sellerMetricReadyDate=p['ready_date'],productMetricReadyDate=p['ready_date'],
@@ -793,6 +825,7 @@ def build(p,b,input_sha):
                 'Missing source metrics stay blank; fixed CM ownership preserved.'}}
     canonical(data);canonical(products)
     report={'status':'BUILD_PASS_NOT_PUBLISHED','ready_date':p['ready_date'],
+            'weekly_history_start':history_start.isoformat(),
             'windows':{w:text_window(v) for w,v in windows.items()},
             'seller_count':len(shops),'creator_count':len(creators),'seller_window_coverage':scount,
             'creator_window_coverage':ccount,'product_row_count':sum(len(v) for v in products.values()),
@@ -807,6 +840,72 @@ def build(p,b,input_sha):
             'products_sha256':sha(canonical(products))}
     return data,products,report
 
+def refresh_period_labels(page, meta):
+    """Update only known HTML date labels, never arbitrary date occurrences.
+
+    In particular, a ready date may also be a period's first day: substituting it
+    globally corrupts complete ranges. Metadata is the single source of truth.
+    """
+    ready = meta.get('readyTime')
+    require(isinstance(ready, str), 'Date labels need verified readyTime')
+    windows = expected_windows(date.fromisoformat(ready))
+    keys = {'current':'current', 'baseline':'prior',
+            'sellerL7dCurrent':'l7d', 'sellerL7dBaseline':'previous_l7d',
+            'sellerMtdCurrent':'current', 'sellerMtdBaseline':'prior',
+            'amL7dCurrent':'l7d', 'amL7dBaseline':'previous_l7d',
+            'amMtdCurrent':'current', 'amMtdBaseline':'prior',
+            'productMtdCurrent':'current', 'productMtdBaseline':'prior'}
+    for key, window in keys.items():
+        require(meta.get(key) == text_window(windows[window]), 'Date label metadata mismatch: '+key)
+    require(meta.get('sellerMetricReadyDate') == ready and meta.get('productMetricReadyDate') == ready,
+            'Date label readiness metadata mismatch')
+    iso = r'\d{4}-\d{2}-\d{2}'
+    period_pattern = iso+r' to '+iso
+    labels = [
+        ('readiness banner',
+         r'(<div\b[^>]*>)Data ready through '+iso+r' · MTD '+period_pattern+
+         r' · Prior MTD '+period_pattern+r' · L7D '+period_pattern+
+         r' · Previous L7D '+period_pattern+r'\.',
+         'Data ready through '+ready+' · MTD '+meta['current']+' · Prior MTD '+meta['baseline']+
+         ' · L7D '+meta['sellerL7dCurrent']+' · Previous L7D '+meta['sellerL7dBaseline']+'.'),
+        ('industry readiness', r'(<div\b[^>]*>)Industry data ready through '+iso+r'(?=</div>)',
+         'Industry data ready through '+ready),
+        ('AM periods', r'(<div\b(?=[^>]*\bid=["\']amPeriods["\'])[^>]*>)[^<]*(?=</div>)',
+         'L7D: '+meta['amL7dCurrent']+' vs '+meta['amL7dBaseline']+
+         ' | MTD: '+meta['amMtdCurrent']+' vs '+meta['amMtdBaseline']),
+        ('CM readiness', r'(<div\b[^>]*>[^<]*?L7D metrics through )'+iso+
+         r'(?=; MTD is daily-average GMV</div>)', ready),
+    ]
+    for label, pattern, replacement in labels:
+        page, count = re.subn(pattern, lambda match: match[1]+replacement, page)
+        require(count == 1, 'Date label not uniquely found: '+label)
+    return page
+
+
+def refresh_release_notes(page, data):
+    """Rebuild coverage/source notes; never carry historical snapshot counts."""
+    shops, creators = data['shops'], data['creators']
+    missing_current = sum(row['current']['gmv_usd'] is None for row in shops)
+    missing_all = sum(all(row[key]['gmv_usd'] is None for key in
+                         ('current','baseline','l7dCurrent','l7dBaseline')) for row in shops)
+    products = data['productTop5Meta']['coverage']
+    product_sellers = products['sellers_with_rows']
+    missing_products = len(products['missing_seller_ids'])
+    note = (f" Exact roster: {len(shops):,} Sellers; {missing_all:,} have no facts across queried windows, "
+            f"{missing_current:,} have no current-MTD fact. Top Products: {product_sellers:,} Sellers with rows; "
+            f"{missing_products:,} gaps stay empty. All {len(creators):,} Creator UIDs are retained. "
+            "Missing metrics remain blank, never zero. Industry, Seller and Creator transactions: Payment Orders; "
+            "Creator content activity: Author Details; Products: Product Detail. Current-month targets, Ads, SES "
+            "and unavailable funnels are not carried forward. AM/CM totals show known-fact subtotals; "
+            "growth stays blank for incomplete comparison groups. Native channel and selling splits are retained "
+            "without normalization or inferred complements.")
+    pattern = r'(Data ready through [^<]*?Previous L7D \d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}\.)[^<]*(?=</div>)'
+    page, count = re.subn(pattern, lambda match:match[1]+note, page)
+    require(count == 1, 'Coverage banner not uniquely found')
+    page = page.replace('Creator UID '+"'+uid+'"+' · Source: Author Details',
+                        'Creator UID '+"'+uid+'"+' · Transactions: Payment Orders; content: Author Details')
+    return page
+
 def render_index(root,data,products):
     original=(root/'index.html').read_text()
     for name,obj in [('DASHBOARD_DATA_GZIP_BASE64',data),('PRODUCT_TOP5_GZIP_BASE64',products)]:
@@ -814,8 +913,7 @@ def render_index(root,data,products):
         pattern=r'(const\s+'+name+r'\s*=\s*["\'])[A-Za-z0-9+/=]+(["\'])'
         original,count=re.subn(pattern,lambda m:m[1]+blob+m[2],original)
         require(count==1,'Embedded constant not uniquely found '+name)
-    # Update only exact baseline period strings provided by the caller via main.
-    return original
+    return refresh_release_notes(refresh_period_labels(original,data['meta']),data)
 
 def atomic_write(path,raw):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -838,19 +936,9 @@ def main(argv=None):
     root=args.root.resolve();raw=args.input.read_bytes();p=json.loads(raw);b=json.loads(args.baseline.read_bytes())
     data,products,report=build(p,b,sha(raw))
     page=render_index(root,data,products)
-    replacements={}
-    for key in ['current','baseline','sellerL7dCurrent','sellerL7dBaseline','sellerMtdCurrent','sellerMtdBaseline',
-                'amL7dCurrent','amL7dBaseline','amMtdCurrent','amMtdBaseline','productMtdCurrent','productMtdBaseline']:
-        old=b.get('meta',{}).get(key);new=data['meta'].get(key)
-        if isinstance(old,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}',old):
-            if old in replacements:require(replacements[old]==new,'Ambiguous baseline period replacement')
-            replacements[old]=new
-    for old,new in replacements.items():page=page.replace(old,new)
-    # All encoded business values already replaced; static known date labels are current readiness.
-    oldready=b.get('meta',{}).get('sellerMetricReadyDate')
-    if oldready:page=page.replace(oldready,p['ready_date'])
     manifest={'ready_date':p['ready_date'],'release_date':datetime.now(timezone.utc).date().isoformat(),
               'data_ready_through':p['ready_date'],'windows':report['windows'],
+              'weekly_history_start':report['weekly_history_start'],
               'seller_count':len(data['shops']),'creator_count':len(data['creators']),
               'exact_seller_count':len(data['shops']),'exact_creator_count':len(data['creators']),
               'current_mtd':report['windows']['current'],'prior_mtd':report['windows']['prior'],

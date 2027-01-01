@@ -35,6 +35,12 @@
   check(sellerPeriods&&sellerPeriods.closest('.page')===document.querySelector('#shopTable').closest('.page'),'Seller date intervals must be inside Seller page');
   const localPeriods=sellerPeriods?sellerPeriods.textContent:'';
   for(const key of periods)check(typeof DATA.meta[key]==='string'&&localPeriods.includes(DATA.meta[key]),'actual Seller date interval is not visible in Seller region: '+key);
+  if(typeof renderAM==='function')renderAM();
+  const amPeriods=document.querySelector('#amPeriods');
+  for(const key of ['amL7dCurrent','amL7dBaseline','amMtdCurrent','amMtdBaseline'])
+   check(amPeriods && typeof DATA.meta[key]==='string' && amPeriods.textContent.includes(DATA.meta[key]),'actual AM date interval is not visible: '+key);
+  const banner=[...document.querySelectorAll('div')].find(el=>el.children.length===0 && el.textContent.startsWith('Data ready through '));
+  check(banner && banner.textContent.includes(DATA.meta.current) && banner.textContent.includes(DATA.meta.baseline),'actual MTD and prior MTD are not visible in date banner');
   if(typeof page==='function')for(const el of document.querySelectorAll('.page')){page(el.id);inspectTables(el.id)}
   if(typeof shops==='function'&&typeof PS==='number')for(p=0;p*PS<shopRows.length;p++){shops();inspectTables('seller page '+p,'#shopTable')}
   p=0;if(typeof shops==='function')shops();

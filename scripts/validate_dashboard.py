@@ -180,6 +180,265 @@ def l7d_totals(shop, data_daily, windows, g):
     return [obj.get('gmv_usd') if isinstance(obj, dict) else None for obj in objects]
 
 
+
+# Canonical transaction windows; content activity is NOT transaction coverage.
+SOURCE_WINDOWS = {'current': 'current', 'prior': 'baseline',
+                  'l7d': 'l7dCurrent', 'previous_l7d': 'l7dBaseline'}
+MIX_AMOUNTS = {'total': ('gmv_usd', 'paid_gmv_usd'),
+               'live': ('live_video_gmv_usd', 'live_gmv_usd'),
+               'video': ('video_gmv_usd',),
+               'productCard': ('window_gmv_usd', 'product_card_gmv_usd', 'showcase_gmv_usd'),
+               'affiliate': ('affiliate_gmv_usd',),
+               'selfSelling': ('self_promotion_gmv_usd', 'self_selling_gmv_usd')}
+MIX_SHARES = {'live': ('live_gmv_percentage_usd',),
+              'video': ('video_gmv_percentage_usd',),
+              'productCard': ('window_gmv_percentage_usd', 'showcase_gmv_percentage_usd'),
+              'affiliate': ('affiliate_gmv_percentage_usd',),
+              'selfSelling': ('self_promotion_gmv_percentage_usd',)}
+
+
+def safe_ratio(n, d):
+    return n / d if number(n) and number(d) and d > 0 else None
+
+
+def validate_creator_population(data, g):
+    # Legacy unit fixtures omit the entire Creator module. A declared module
+    # must be complete; an absent fixture module does not acquire new fields.
+    declared = ('creators' in data or 'creatorCount' in data.get('meta', {}) or
+                'creator' in data.get('sourceCoverage', {}))
+    if not declared:
+        return
+    golden = json.loads((ROOT / 'scripts/tests/creator_population.json').read_text())['creator_ids']
+    rows = data.get('creators')
+    if not g.check(isinstance(rows, list) and all(isinstance(r, dict) for r in rows),
+                   'Creator module must contain a list of Creator objects', 'population'):
+        return
+    ids = [r.get('id') for r in rows]
+    valid = all(isinstance(uid, str) and re.fullmatch(r'\d+', uid) for uid in ids)
+    g.check(valid, 'Creator IDs must be full digit strings, not floating-point numbers', 'population')
+    if valid:
+        g.check(len(ids) == len(set(ids)), 'duplicate Creator IDs in dashboard', 'population')
+        g.check(set(ids) == set(golden), 'exact Creator population changed: missing=' +
+                str(len(set(golden)-set(ids))) + ', extra=' + str(len(set(ids)-set(golden))), 'population')
+    g.check(data.get('meta', {}).get('creatorCount') == len(rows),
+            'meta.creatorCount differs from actual Creator rows', 'population')
+    for row in rows:
+        uid = row.get('id')
+        sources = [row.get(field, {}) for field in SOURCE_WINDOWS.values()]
+        sources += list(row.get('sourceProof', {}).get('raw_source_values', {}).values())
+        sources += row.get('q4Weekly', [])
+        for source in sources:
+            if isinstance(source, dict):
+                for key in ('creator_id', 'creator_uid', 'author_id', 'uid'):
+                    if key in source:
+                        g.check(isinstance(source[key], str) and source[key] == uid,
+                                str(uid) + ' Creator source ' + key + ' ID mismatch', 'population')
+    g.sections['creator_count'] = len(rows)
+
+
+def validate_source_coverage(data, g):
+    """Recompute declared counts from source-window GMV (including true zero).
+
+    coverage_by_window and raw_source_values are corroborating declarations,
+    never the source of the recomputed count. Creator content coverage does
+    not make an absent transaction GMV covered. Optional legacy modules remain
+    optional; once an entity coverage block is present all its counts are checked.
+    """
+    coverage = data.get('sourceCoverage', {})
+    if not g.check(isinstance(coverage, dict), 'sourceCoverage must be an object', 'coverage'):
+        return
+    if 'creators' in data:
+        for entity in ('seller', 'creator'):
+            g.check(entity in coverage, 'missing declared ' + entity + ' sourceCoverage module', 'coverage')
+    for entity, field, title, roster_file in (
+            ('seller', 'shops', 'Seller', 'seller_population.json'),
+            ('creator', 'creators', 'Creator', 'creator_population.json')):
+        if entity not in coverage:
+            continue
+        declared, rows = coverage[entity], data.get(field)
+        if not g.check(isinstance(declared, dict) and isinstance(rows, list) and
+                       all(isinstance(r, dict) for r in rows),
+                       title + ' sourceCoverage needs entity rows and a coverage object', 'coverage'):
+            continue
+        golden = json.loads((ROOT / 'scripts/tests' / roster_file).read_text())[entity + '_ids']
+        for key, expected in [('golden_' + entity + '_count', len(golden)),
+                              ('refreshed_' + entity + '_count', len(rows))]:
+            g.check(number(declared.get(key)) and declared[key] == expected,
+                    title + ' sourceCoverage.' + key + ' does not match actual population', 'coverage')
+        stated = declared.get('window_coverage', {})
+        if not g.check(isinstance(stated, dict), title + ' window_coverage must be an object', 'coverage'):
+            continue
+        recomputed, missing = {}, {}
+        for window, source_field in SOURCE_WINDOWS.items():
+            count, absent = 0, []
+            for row in rows:
+                uid = str(row.get('id'))
+                source = row.get(source_field, {})
+                if not g.check(isinstance(source, dict) and 'gmv_usd' in source,
+                               uid + ' ' + title + ' missing source GMV for coverage ' + window, 'coverage'):
+                    absent.append(row.get('id'))
+                    continue
+                value = source.get('gmv_usd')
+                g.check(value is None or number(value), uid + ' nonfinite source coverage GMV ' + window, 'coverage')
+                fact_covered = number(value)
+                count += int(fact_covered)
+                if not fact_covered:
+                    absent.append(row.get('id'))
+                proof = row.get('sourceProof', {})
+                flags = proof.get('coverage_by_window', {})
+                if flags:
+                    g.check(isinstance(flags.get(window), bool) and flags[window] == fact_covered,
+                            uid + ' ' + title + ' source coverage flag differs from GMV ' + window, 'coverage')
+                raw = proof.get('raw_source_values', {}).get(window, {})
+                if isinstance(raw, dict):
+                    for raw_key in ('paid_gmv_usd', 'gmv_usd'):
+                        if raw_key in raw:
+                            g.check(compatible(value, raw[raw_key]),
+                                    uid + ' ' + title + ' source GMV differs from raw proof ' + window, 'coverage')
+                    # Generic Creator covered may be content/transaction OR.
+                    flag_keys = ('gmv_covered', 'transaction_covered')
+                    if entity == 'seller':
+                        flag_keys += ('covered',)
+                    for key in flag_keys:
+                        if key in raw:
+                            g.check(isinstance(raw[key], bool) and raw[key] == fact_covered,
+                                    uid + ' ' + title + ' raw ' + key + ' differs from transaction GMV ' + window, 'coverage')
+            recomputed[window], missing[window] = count, absent
+            g.check(number(stated.get(window)) and stated[window] == count,
+                    title + ' sourceCoverage.window_coverage.' + window + ' differs from recomputed source GMV count', 'coverage')
+        if 'missing_current_fact_ids' in declared:
+            ids = declared['missing_current_fact_ids']
+            valid = isinstance(ids, list) and all(isinstance(uid, str) for uid in ids)
+            g.check(valid and len(ids) == len(set(ids)) and set(ids) == set(missing['current']),
+                    title + ' missing_current_fact_ids differ from recomputed missing GMV IDs', 'coverage')
+        g.sections[entity + '_window_coverage_recomputed'] = recomputed
+
+
+def validate_product_mix(rows, sid, g):
+    """Check only explicit all-product denominators; never use Top5 sums."""
+    denominators = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        proof = row.get('sourceProof', {}).get('raw_source_values', {})
+        candidates = []
+        for source in (row, proof):
+            if isinstance(source, dict) and 'seller_current_gmv_denominator' in source:
+                value = source['seller_current_gmv_denominator']
+                g.check(value is None or number(value), sid + ' invalid all-product GMV Mix denominator', 'products')
+                candidates.append(value)
+        if not candidates:
+            continue  # Old fixtures without this source field remain valid.
+        denominator = candidates[0]
+        known = [value for value in candidates if number(value)]
+        if known:
+            g.check(all(compatible(value, known[0]) for value in known) and
+                    (number(denominator) or not known),
+                    sid + ' GMV Mix all-product denominator differs from raw source proof', 'products')
+        g.check(compatible(row.get('gmv_mix'), safe_ratio(row.get('current_gmv'), denominator)),
+                sid + '/' + str(row.get('product_id')) + ' GMV Mix formula/null behavior mismatch with all-product denominator', 'products')
+        if number(denominator):
+            denominators.append(denominator)
+    if denominators:
+        g.check(all(compatible(value, denominators[0]) for value in denominators),
+                sid + ' GMV Mix all-product denominators differ across products', 'products')
+        if denominators[0] > 0 and all(number(row.get('current_gmv')) for row in rows):
+            g.check(math.fsum(row['current_gmv'] for row in rows) <= denominators[0] + 0.0001,
+                    sid + ' Top5 Paid GMV exceeds the declared all-product denominator', 'products')
+
+
+def validate_weekly_mix(data, g):
+    """weeklyMix chart vs data.weekly (the Overview weekly-metrics rows).
+
+    The current selling_rule explicitly says native splits are not forced to
+    reconcile. No absent unknown bucket is fabricated and neither group is
+    normalized. Ratios and copied aliases must always agree. Exact group sums
+    are enforced ONLY when channel_split_complete/selling_split_complete is
+    explicitly True at the row or module level; these flags assert those exact
+    component lists are exhaustive, not merely daily/weekly reconciliation.
+    """
+    mix = data.get('weeklyMix', {})
+    rows = mix.get('weeks', [])
+    if not isinstance(rows, list):
+        g.check(False, 'weeklyMix.weeks must be a list', 'channel')
+        return
+    # Date-only legacy fixtures declare no Channel metric module.
+    metric_keys = set(MIX_AMOUNTS) | {key + 'Share' for key in MIX_SHARES}
+    weekly_source = data.get('weekly', [])
+    active = (bool(mix.get('series')) or
+              any(isinstance(r, dict) and any(k in r for k in metric_keys) for r in rows) or
+              (isinstance(weekly_source, list) and any(isinstance(r, dict) and
+               any(alias in r for aliases in MIX_AMOUNTS.values() for alias in aliases)
+               for r in weekly_source)))
+    if not active:
+        return
+    if 'valueUnit' in mix:
+        g.check(mix['valueUnit'] == 'USD', 'weeklyMix amount unit must be USD', 'channel')
+    if 'shareUnit' in mix:
+        g.check(mix['shareUnit'] == 'ratio', 'weeklyMix share unit must be ratio', 'channel')
+    weekly = data.get('weekly')
+    by_window = {}
+    if weekly is not None:
+        if not g.check(isinstance(weekly, list) and all(isinstance(r, dict) for r in weekly),
+                       'weeklyMetrics data.weekly must be a list of metric rows', 'channel'):
+            weekly = []
+        for row in weekly:
+            key = (row.get('start'), row.get('end'))
+            g.check(key not in by_window, 'duplicate weeklyMetrics date window', 'channel')
+            by_window[key] = row
+    seen = set()
+    for row in rows:
+        if not g.check(isinstance(row, dict), 'weeklyMix contains a non-object row', 'channel'):
+            continue
+        key = (row.get('start'), row.get('end'))
+        g.check(key not in seen, 'duplicate weeklyMix date window', 'channel')
+        seen.add(key)
+        label = str(key)
+        total = row.get('total')
+        for amount in MIX_AMOUNTS:
+            g.check(amount in row and (row[amount] is None or number(row[amount])),
+                    label + ' weeklyMix missing or nonfinite amount ' + amount, 'channel')
+            if amount != 'total':
+                share = amount + 'Share'
+                g.check(share in row and compatible(row[share], safe_ratio(row.get(amount), total)),
+                        label + ' weeklyMix ' + share + ' ratio/null behavior mismatch', 'channel')
+        for flag, components in (
+                ('channel_split_complete', ('live', 'video', 'productCard')),
+                ('selling_split_complete', ('affiliate', 'selfSelling'))):
+            declared = row.get(flag, mix.get(flag))
+            if declared is not None:
+                g.check(isinstance(declared, bool), label + ' invalid source split completeness flag ' + flag, 'channel')
+            if declared is True:
+                values = [row.get(k) for k in components]
+                g.check(number(total) and all(number(v) for v in values) and
+                        math.isclose(math.fsum(values), total, rel_tol=1e-9, abs_tol=0.0001),
+                        label + ' declared complete source split does not sum to total: ' + flag, 'channel')
+        if weekly is not None:
+            if not g.check(key in by_window, label + ' weeklyMix has no matching weeklyMetrics window', 'channel'):
+                continue
+            source = by_window[key]
+            for field in ('days', 'partialWeek'):
+                if field in source:
+                    g.check(row.get(field) == source[field], label + ' weeklyMix/weeklyMetrics ' + field + ' mismatch', 'channel')
+            for amount, aliases in MIX_AMOUNTS.items():
+                present = [alias for alias in aliases if alias in source]
+                g.check(bool(present), label + ' weeklyMetrics missing source amount for ' + amount, 'channel')
+                for alias in present:
+                    g.check(compatible(row.get(amount), source[alias]),
+                            label + ' weeklyMix amount differs from weeklyMetrics field ' + alias, 'channel')
+            for amount, aliases in MIX_SHARES.items():
+                for alias in aliases:
+                    if alias in source:
+                        g.check(compatible(row.get(amount + 'Share'), source[alias]),
+                                label + ' weeklyMix share differs from weeklyMetrics field ' + alias, 'channel')
+            for alias, field in [('data_start_in_scope', 'start'), ('data_end_in_scope', 'end')]:
+                if alias in source:
+                    g.check(source[alias] == source[field], label + ' weeklyMetrics scope date alias mismatch', 'channel')
+    if weekly is not None:
+        g.check(seen == set(by_window), 'weeklyMix and weeklyMetrics date-window coverage differ', 'channel')
+    g.sections['channel_weekly_rows_checked'] = len(rows)
+
+
 def validate_data(data, products, g, expected_date=None):
     meta, shops = data.get('meta', {}), data.get('shops', [])
     golden = json.loads((ROOT / 'scripts/tests/seller_population.json').read_text())['seller_ids']
@@ -190,7 +449,14 @@ def validate_data(data, products, g, expected_date=None):
     g.check(meta.get('shopCount') == len(shops), 'meta.shopCount differs from actual rows', 'population')
     g.check(set(products) == set(golden), 'Top Products dictionary must have one key per exact baseline Seller ID (empty rows allowed)', 'population')
     g.check(meta.get('region') == 'PH' and meta.get('industry') == 'Lifestyle' and meta.get('sellerType') == 'Local', 'country/industry/seller scope mismatch', 'population')
+    am_dates = ('amL7dCurrent', 'amL7dBaseline', 'amMtdCurrent', 'amMtdBaseline')
+    if 'amRows' in data or any(key in meta for key in am_dates):
+        for key in am_dates:
+            g.check(key in meta, 'missing AM metric period metadata: ' + key, 'dates')
     windows = validate_periods(meta, g, expected_date)
+    validate_creator_population(data, g)
+    validate_source_coverage(data, g)
+    validate_weekly_mix(data, g)
     daily = defaultdict(list)
     for row in data.get('sellerDailyGmv', []):
         sid = row.get('seller_id')
@@ -229,11 +495,12 @@ def validate_data(data, products, g, expected_date=None):
                 g.check(compatible(shop.get('l7dGrowth'), ratio(expected7, previous7)), sid + ' L7D WoW Growth formula mismatch', 'l7d')
     g.check(proven == len(shops), 'L7D source-window proof missing for ' + str(len(shops)-proven) + ' sellers; do not infer totals from displayed DGMV/growth', 'l7d')
     g.sections['l7d_source_sellers'] = proven
-    g.warn('GMV Mix denominator is not independently recomputed unless all-product source totals are present; top-five rows must not be used as the denominator.')
+    g.warn('GMV Mix formulas use explicit all-product source denominators when present; absent legacy denominators are not inferred from Top5. Supplied source totals are not independently re-queried.')
     for sid, rows in products.items():
         if not g.check(isinstance(rows, list), sid + ' Top Products rows must be a list', 'products'):
             continue
         g.check(len(rows) <= 5, sid + ' more than five Top Products', 'products')
+        validate_product_mix(rows, sid, g)
         product_ids = [row.get('product_id') for row in rows]
         g.check(len(product_ids) == len(set(product_ids)), sid + ' duplicate product IDs within seller', 'products')
         values = [row.get('current_gmv') for row in rows]
